@@ -97,6 +97,11 @@ class AgentAuthMiddlewareTest extends TestCase
 	protected function tearDown(): void
 	{
 		@unlink($this->manifestFile);
+		// The eval'd \OC seam is process-global — release the stub so
+		// later suites gating on isset(\OC::$server) keep their skip path.
+		if (class_exists(\OC::class, false)) {
+			\OC::$server = null;
+		}
 	}
 
 	private function middlewareWithManifest(array $tools, ?AgentWebhookDispatcher $dispatcher = null): void
