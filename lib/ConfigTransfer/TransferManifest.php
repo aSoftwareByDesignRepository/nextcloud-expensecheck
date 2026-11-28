@@ -40,6 +40,8 @@ final class TransferManifest extends AbstractTransferManifest
 			'enable_mileage_claims' => ['class' => 'plain', 'section' => 'general'],
 			'allow_route_evidence' => ['class' => 'plain', 'security' => true, 'section' => 'general'],
 			'allow_self_approve' => ['class' => 'plain', 'security' => true, 'section' => 'access'],
+			// Agent-auth admin policy (AgentTokenController::SELF_MINT_CONFIG_KEY) — gates non-admin token minting
+			'agent_self_mint' => ['class' => 'plain', 'security' => true, 'section' => 'access'],
 			'attachment_max_mb' => ['class' => 'plain', 'section' => 'general'],
 			'attachment_max_per_claim_mb' => ['class' => 'plain', 'section' => 'general'],
 			'attachment_max_files' => ['class' => 'plain', 'section' => 'general'],
@@ -63,6 +65,8 @@ final class TransferManifest extends AbstractTransferManifest
 			'transfer_last_import_at' => 'internal',
 			'upgrade_backup_last_snapshot_id' => 'internal',
 			'upgrade_backup_max_snapshots' => 'internal',
+			// Dev/dogfood escape for the local test stack only (WebhookUrlGuard::DEV_FLAG) — instance-bound, never transfers
+			'agent_webhook_dev_http' => 'internal',
 		]);
 	}
 
