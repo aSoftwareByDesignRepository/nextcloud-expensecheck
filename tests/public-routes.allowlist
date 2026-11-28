@@ -32,6 +32,10 @@ agent_token#mint|POST|/agent/v1/tokens|
 agent_token#revoke|POST|/agent/v1/tokens/{id}/revoke|
 agent_token#rotate|POST|/agent/v1/tokens/{id}/rotate|
 agent_token#updatePolicy|POST|/agent/v1/policy|
+agent_webhook#create|POST|/agent/v1/webhooks|
+agent_webhook#delete|DELETE|/agent/v1/webhooks/{id}|
+agent_webhook#index|GET|/agent/v1/webhooks|
+agent_webhook#test|POST|/agent/v1/webhooks/{id}/test|
 claimApi#clone|POST|/api/claims/{id}/clone|
 claimApi#create|POST|/api/claims|
 claimApi#decide|POST|/api/claims/{id}/decisions|

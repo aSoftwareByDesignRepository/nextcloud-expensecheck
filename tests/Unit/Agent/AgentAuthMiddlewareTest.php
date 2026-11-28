@@ -26,6 +26,14 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
+// Unit-harness seam: Response::getHeaders() resolves IRequest through
+// \OC::$server (Server::get). Outside a booted Nextcloud that class does
+// not exist — stub the static server so header assertions work under a
+// plain OCP-stub run (sibling pattern: snackcheck AtlasApiEndpoint tests).
+if (!class_exists(\OC::class, false)) {
+	eval('class OC { /** @var object|null */ public static $server; }');
+}
+
 /**
  * The §9.3 pipeline — every stage pinned: header absence, ckst-in-Basic
  * rejection (NN-09), admin-surface denial, undeclared-path denial, token
@@ -59,6 +67,26 @@ class AgentAuthMiddlewareTest extends TestCase
 	protected function setUp(): void
 	{
 		$this->request = $this->createMock(IRequest::class);
+		$requestId = $this->createStub(IRequest::class);
+		$requestId->method('getId')->willReturn('phpunit-request-id');
+		\OC::$server = new class ($requestId) {
+			public function __construct(private IRequest $request)
+			{
+			}
+
+			public function get(string $id): mixed
+			{
+				if ($id === IRequest::class) {
+					return $this->request;
+				}
+				return new class {
+					public function __call(string $name, array $args): mixed
+					{
+						return null;
+					}
+				};
+			}
+		};
 		$this->context = new AgentContext();
 		$this->manifestFile = (string)tempnam(sys_get_temp_dir(), 'agent-mw-');
 		$this->seatGate = $this->createMock(AgentSeatGate::class);

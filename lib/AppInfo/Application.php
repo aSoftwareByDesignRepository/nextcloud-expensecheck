@@ -50,7 +50,8 @@ class Application extends App implements IBootstrap
 		});
 		$context->registerService(\OCA\ExpenseCheck\Agent\AgentSeatGate::class, function ($c) {
 			return new \OCA\ExpenseCheck\Agent\ExpenseCheckAgentSeatGate(
-				$c->get(\OCA\ExpenseCheck\Service\LicenseService::class)
+				$c->get(\OCA\ExpenseCheck\Service\LicenseService::class),
+				$c->get(\OCA\ExpenseCheck\Service\AccessControlService::class)
 			);
 		});
 		$context->registerService(\OCA\ExpenseCheck\Agent\AgentAccessGate::class, function ($c) {

@@ -49,7 +49,7 @@ $exp_tokens = is_array($exp_state['tokens']) ? $exp_state['tokens'] : [];
 	</div>
 	<?php else: ?>
 	<div class="exp-table-wrap exp-agent-tablewrap" tabindex="0" role="region" aria-labelledby="exp-agent-h">
-		<table class="exp-table exp-table--cards exp-agent-table" id="exp-agent-table">
+		<table class="exp-agent-table" id="exp-agent-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -106,7 +106,7 @@ $exp_tokens = is_array($exp_state['tokens']) ? $exp_state['tokens'] : [];
 		<h3 class="exp-agent-sub-h" id="exp-agent-webhooks-h"><?php p($l->t('Webhook endpoints')); ?></h3>
 		<p class="exp-form-row__hint"><?php p($l->t('Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.')); ?></p>
 		<div class="exp-table-wrap exp-agent-tablewrap" tabindex="0" role="region" aria-labelledby="exp-agent-webhooks-h">
-			<table class="exp-table exp-table--cards exp-agent-table" id="exp-agent-webhook-table">
+			<table class="exp-agent-table" id="exp-agent-webhook-table">
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Endpoint')); ?></th>
