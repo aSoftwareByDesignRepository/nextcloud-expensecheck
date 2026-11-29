@@ -157,7 +157,7 @@ OC.L10N.register(
 	"Chains" : "Chaînes",
 	"Changes requested" : "Modifications demandées",
 	"Changes requested: expense claim %s" : "Modifications demandées : note de frais %s",
-	"Check Partner" : "Vérifier le partenaire",
+	"Check Partner" : "Check Partner",
 	"Check the amount or ask an admin to set up a chain." : "Vérifiez le montant ou demandez à un admin de créer une chaîne.",
 	"Check the file and upload it again." : "Vérifiez le fichier et téléversez-le à nouveau.",
 	"Check the highlighted fields and send again." : "Vérifiez les champs surlignés et renvoyez.",

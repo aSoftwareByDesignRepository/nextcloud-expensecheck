@@ -157,7 +157,7 @@ OC.L10N.register(
 	"Chains" : "Ketens",
 	"Changes requested" : "Wijzigingen aangevraagd",
 	"Changes requested: expense claim %s" : "Wijzigingen gevraagd: declaratie %s",
-	"Check Partner" : "Controleer partner",
+	"Check Partner" : "Check Partner",
 	"Check the amount or ask an admin to set up a chain." : "Controleer het bedrag of vraag een beheerder om een goedkeuringsketen in te stellen.",
 	"Check the file and upload it again." : "Controleer het bestand en upload het opnieuw.",
 	"Check the highlighted fields and send again." : "Controleer de gemarkeerde velden en verzend opnieuw.",

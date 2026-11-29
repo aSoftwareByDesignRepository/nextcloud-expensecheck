@@ -157,7 +157,7 @@ OC.L10N.register(
 	"Chains" : "鏈條",
 	"Changes requested" : "已請求修改",
 	"Changes requested: expense claim %s" : "已要求修改：報支單 %s",
-	"Check Partner" : "Check 合作夥伴",
+	"Check Partner" : "Check Partner",
 	"Check the amount or ask an admin to set up a chain." : "請檢查金額，或請管理員建立審核鏈。",
 	"Check the file and upload it again." : "請檢查檔案後重新上傳。",
 	"Check the highlighted fields and send again." : "請檢查標示的欄位後重新傳送。",

@@ -157,7 +157,7 @@ OC.L10N.register(
 	"Chains" : "Kedjor",
 	"Changes requested" : "Ändringar begärda",
 	"Changes requested: expense claim %s" : "Ändringar begärda: utlägg %s",
-	"Check Partner" : "Check-partner",
+	"Check Partner" : "Check Partner",
 	"Check the amount or ask an admin to set up a chain." : "Kontrollera beloppet eller be en administrator konfigurera en godkännandekedja.",
 	"Check the file and upload it again." : "Kontrollera filen och ladda upp den igen.",
 	"Check the highlighted fields and send again." : "Kontrollera de markerade fälten och skicka igen.",

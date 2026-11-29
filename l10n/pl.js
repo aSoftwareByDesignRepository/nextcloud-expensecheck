@@ -157,7 +157,7 @@ OC.L10N.register(
 	"Chains" : "Ścieżki akceptacji",
 	"Changes requested" : "Zażądano zmian",
 	"Changes requested: expense claim %s" : "Zażądano zmian: wydatek %s",
-	"Check Partner" : "Przejdź do partnera",
+	"Check Partner" : "Check Partner",
 	"Check the amount or ask an admin to set up a chain." : "Sprawdź kwotę lub poproś administratora o skonfigurowanie ścieżki akceptacji.",
 	"Check the file and upload it again." : "Sprawdź plik i prześlij go ponownie.",
 	"Check the highlighted fields and send again." : "Sprawdź podświetlone pola i wyślij ponownie.",
