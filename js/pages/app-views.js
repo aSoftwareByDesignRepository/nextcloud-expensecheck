@@ -1574,7 +1574,7 @@
 						? t('The mobility app’s own expense submit is currently ON — switch it off under the mobility app → Settings for Mode B.')
 						: t('The mobility app’s own expense submit is off.')));
 				var mcLink = el('a', {
-					href: (window.OC && OC.generateUrl) ? OC.generateUrl('/apps/mobilitycheck/settings') : '/apps/mobilitycheck/settings',
+					href: OC.generateUrl('/apps/mobilitycheck/settings'),
 					text: t('Open the mobility app settings')
 				});
 				mcState.appendChild(document.createTextNode(' '));
