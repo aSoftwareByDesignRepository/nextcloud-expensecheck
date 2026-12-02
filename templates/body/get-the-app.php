@@ -66,6 +66,7 @@ $features = [
 				<a class="exp-btn exp-btn--primary exp-get-app__play" href="<?php p($playStore); ?>" target="_blank" rel="noopener noreferrer">
 					<span class="exp-get-app__play-icon" aria-hidden="true"><?php print_unescaped(IconCatalog::render('download')); ?></span>
 					<span class="exp-get-app__play-label"><?php p($l->t('Get it on Google Play')); ?></span>
+					<span class="exp-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 				</a>
 			<?php endif; ?>
 			<p class="exp-get-app__price-hint">
@@ -110,6 +111,7 @@ $features = [
 				<a class="exp-get-app__action" href="<?php p((string)$row['href']); ?>" target="_blank" rel="noopener noreferrer">
 					<span class="exp-get-app__action-label"><?php p((string)$row['label']); ?></span>
 					<span class="exp-get-app__action-external" aria-hidden="true">↗</span>
+					<span class="exp-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 				</a>
 			<?php endforeach; ?>
 		</nav>

@@ -20,7 +20,7 @@
 			<label class="exp-label" for="exp-f-azc-trip"><?php p($l->t('Business trip (ArbeitszeitCheck)')); ?></label>
 			<input class="exp-input" id="exp-f-azc-trip" name="azc_trip_id" type="number" min="1" step="1" inputmode="numeric" aria-describedby="exp-f-trip-h">
 			<p class="exp-hint" id="exp-f-trip-h"><?php p($l->t('Optional — link this claim to an approved business trip.')); ?>
-				<a id="exp-f-trip-link" href="#" target="_blank" rel="noopener noreferrer"><?php p($l->t('Open your trips')); ?></a></p>
+				<a id="exp-f-trip-link" href="#" target="_blank" rel="noopener noreferrer"><?php p($l->t('Open your trips')); ?><span class="exp-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span></a></p>
 		</div>
 		<div id="exp-integrations" class="exp-integrations" hidden>
 			<h3 class="exp-integrations__h"><?php p($l->t('From other apps')); ?></h3>

@@ -34,7 +34,17 @@ release_exclude = \
 	--exclude='.phpunit.cache' \
 	--exclude='.eslintcache'
 
-.PHONY: release sign clean verify-store
+.PHONY: release sign clean verify-store mutation
+
+
+# Security-critical mutation proof (money math, journal chain, lifecycle guards).
+# The image is pinned by tests/Mutation/docker/Dockerfile; logs land in
+# tests/Mutation/logs/ for audit inspection.
+mutation:
+	@docker build -q -t expensecheck-infection -f tests/Mutation/docker/Dockerfile tests/Mutation/docker >/dev/null
+	@docker run --rm --user "$$(id -u):$$(id -g)" \
+		-v "$(CURDIR):/app" -w /app \
+		expensecheck-infection infection --configuration=infection-security.json5 --threads=4
 
 # Store pre-flight: info.xml well-formed + every screenshot URL maps to a
 # committed local PNG under screenshots/appstore/.

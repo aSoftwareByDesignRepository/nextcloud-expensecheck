@@ -1540,9 +1540,11 @@
 				var help = el('a', {
 					href: 'https://nextcloud.software-by-design.de/',
 					target: '_blank', rel: 'noopener noreferrer',
-					class: 'exp-license-callout__link',
-					text: t('Handbook: choosing a mode')
-				});
+					class: 'exp-license-callout__link'
+				}, [
+					document.createTextNode(t('Handbook: choosing a mode')),
+					el('span', { class: 'exp-sr-only', text: t('(opens in a new tab)') })
+				]);
 				cbody.appendChild(help);
 				callout.appendChild(cbody);
 				section.appendChild(callout);
