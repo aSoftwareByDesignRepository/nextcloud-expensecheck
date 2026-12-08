@@ -851,6 +851,8 @@ OC.L10N.register(
 	"events must be a list." : "events muss eine Liste sein.",
 	"scopes must be a list." : "scopes muss eine Liste sein.",
 	"url must be a string." : "url muss eine Zeichenkette sein.",
-	"Not found." : "Nicht gefunden."
+	"Not found." : "Nicht gefunden.",
+	"Revoke webhook endpoint?" : "Webhook-Endpunkt widerrufen?",
+	"Rotate token?" : "Token rotieren?"
 	}
 );
