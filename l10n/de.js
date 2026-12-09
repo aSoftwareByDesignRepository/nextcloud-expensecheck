@@ -828,7 +828,7 @@ OC.L10N.register(
 	"Webhook subscription limit reached." : "Webhook-Abonnement-Limit erreicht.",
 	"What may the AI do?" : "Was darf die KI tun?",
 	"What needs your attention — approvals, open claims, receipts." : "Was Ihre Aufmerksamkeit braucht — Freigaben, offene Abrechnungen, Belege.",
-	"What you can do" : "Was du tun kannst",
+	"What you can do" : "Was Sie tun können",
 	"When off, only app administrators can connect AI assistants." : "Wenn aus, können nur App-Administratoren KI-Assistenten verbinden.",
 	"Where does this cost go?" : "Wohin gehört dieser Betrag?",
 	"Who can use ExpenseCheck" : "Wer darf ExpenseCheck nutzen",
