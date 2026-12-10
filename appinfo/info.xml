@@ -444,6 +444,7 @@ ExpenseCheck ведёт возмещение расходов сотрудник
 	</background-jobs>
 	<repair-steps>
 		<pre-migration>
+			<step>OCA\ExpenseCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\ExpenseCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 		<post-migration>
