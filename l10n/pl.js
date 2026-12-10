@@ -180,7 +180,7 @@ OC.L10N.register(
 	"Choose a passphrase of at least 12 characters." : "Wybierz frazę o długości co najmniej 12 znaków.",
 	"Choose another date or ask an admin to add a rate." : "Wybierz inną datę lub poproś administratora o dodanie stawki.",
 	"Choose exactly" : "Wybierz dokładnie",
-	"Choose which people may use %1$s. Only assigned users can sign in from their companion device." : "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze urządzenia towarzyszącego.",
+	"Choose which people may use %1$s. Only assigned users can sign in from their companion device." : "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze swojego urządzenia towarzyszącego.",
 	"Choose…" : "Wybierz…",
 	"Claim" : "Rozliczenie",
 	"Claim created." : "Wniosek utworzony.",
