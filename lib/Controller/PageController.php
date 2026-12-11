@@ -229,6 +229,9 @@ class PageController extends Controller
 		return $this->render('index', [
 			'dash' => $this->dashboard($uid),
 			'onboarding' => $this->onboarding($uid),
+			// Suite conveyor FM-02: act-only attention items (hidden at zero).
+			'attentionItems' => $this->loadAttentionItems($uid),
+			'attentionTeacherDismissed' => $this->attentionTeacherDismissed($uid),
 		]);
 	}
 
@@ -236,6 +239,56 @@ class PageController extends Controller
 	 * §9.3 first-run checklist — first applicable persona wins, per-user
 	 * dismissible. Returns null when dismissed.
 	 */
+	/**
+	 * Suite conveyor FM-02: attention items for this actor, deep links
+	 * resolved server-side via linkToRoute (NN-I: never a raw href).
+	 *
+	 * @return list<array{kind:string,count:int,labelKey:string,severity:string,url:string,viewCount:int}>
+	 */
+	private function loadAttentionItems(string $userId): array
+	{
+		try {
+			$facade = \OCP\Server::get(\OCA\ExpenseCheck\Public\ExpAttentionReadFacade::class);
+			$items = $facade->itemsForActor($userId);
+		} catch (\Throwable) {
+			return [];
+		}
+		$out = [];
+		foreach ($items as $item) {
+			if (!is_array($item)) {
+				continue;
+			}
+			$url = $this->resolveAttentionDeepLink((string)($item['deepLink'] ?? ''));
+			if ($url === null) {
+				continue;
+			}
+			$out[] = [
+				'kind' => (string)($item['kind'] ?? ''),
+				'count' => max(0, (int)($item['count'] ?? 0)),
+				'labelKey' => (string)($item['labelKey'] ?? ''),
+				'severity' => (string)($item['severity'] ?? 'info'),
+				'url' => $url,
+				'viewCount' => max(0, (int)($item['viewCount'] ?? 0)),
+			];
+		}
+		return $out;
+	}
+
+	private function resolveAttentionDeepLink(string $deepLink): ?string
+	{
+		if (!preg_match('/^([a-z0-9_]+)\.([A-Za-z0-9_.-]+)(#[A-Za-z0-9_-]+)?$/', $deepLink, $m)) {
+			return null;
+		}
+		$app = $m[1];
+		$route = $m[2];
+		$fragment = $m[3] ?? '';
+		try {
+			return $this->urlGenerator->linkToRoute($app . '.' . $route) . $fragment;
+		} catch (\Throwable) {
+			return null;
+		}
+	}
+
 	private function onboarding(string $uid): ?array
 	{
 		if ($this->config->getUserValue($uid, Application::APP_ID, 'onboarding_dismissed', '0') === '1') {
@@ -546,5 +599,45 @@ class PageController extends Controller
 			'apiSearchUsersUrl' => $this->urlGenerator->linkToRoute('expensecheck.adminApi.directoryUsers'),
 			'requesttoken' => Util::callRegister(),
 		]);
+	}
+
+	/** FM-02 one-teacher flag (per-user app value; shown once, then never). */
+	private function attentionTeacherDismissed(string $userId): bool
+	{
+		if ($userId === '') {
+			return false;
+		}
+		try {
+			return $this->config
+				->getUserValue($userId, Application::APP_ID, 'attention_teacher_dismissed', '0') === '1';
+		} catch (\Throwable) {
+			return false;
+		}
+	}
+
+	/**
+	 * FM-02: dismiss the attention one-teacher line for the session user.
+	 * CSRF-protected by framework default; writes only the caller's own
+	 * user value - no cross-user surface.
+	 */
+	#[NoAdminRequired]
+	public function dismissAttentionTeacher(): \OCP\AppFramework\Http\JSONResponse
+	{
+		// uid accessor throws when unauthenticated - map that to a clean 401.
+		try {
+			$userId = $this->access->currentUserId();
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 401);
+		}
+		if ($userId === '') {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 401);
+		}
+		try {
+			$this->config
+				->setUserValue($userId, Application::APP_ID, 'attention_teacher_dismissed', '1');
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 500);
+		}
+		return new \OCP\AppFramework\Http\JSONResponse(['ok' => true]);
 	}
 }

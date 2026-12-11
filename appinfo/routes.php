@@ -6,6 +6,7 @@ return [
 	'routes' => [
 		// ── Pages (server-rendered check-shell chrome) ─────────────
 		['name' => 'page#index', 'url' => '/', 'verb' => 'GET'],
+		['name' => 'page#dismissAttentionTeacher', 'url' => '/attention-teacher/dismiss', 'verb' => 'POST'],
 		['name' => 'page#claims', 'url' => '/claims', 'verb' => 'GET'],
 		['name' => 'page#newClaim', 'url' => '/claims/new', 'verb' => 'GET'],
 		['name' => 'page#claimDetail', 'url' => '/claims/{id}', 'verb' => 'GET',
@@ -23,7 +24,7 @@ return [
 		['name' => 'page#chains', 'url' => '/chains', 'verb' => 'GET'],
 		['name' => 'page#settings', 'url' => '/settings', 'verb' => 'GET'],
 		['name' => 'page#settingsSection', 'url' => '/settings/{section}', 'verb' => 'GET',
-			'requirements' => ['section' => 'access|categories|rates|cost-centers|chains|periods|delegates|manager-map|fx-rates|general|diagnostics|license|agent|transfer|support']],
+			'requirements' => ['section' => 'access|categories|rates|cost-centers|chains|periods|delegates|manager-map|fx-rates|general|diagnostics|license|agent|transfer|support|connected-apps']],
 		['name' => 'page#license', 'url' => '/license', 'verb' => 'GET'],
 		['name' => 'page#getTheApp', 'url' => '/get-the-app', 'verb' => 'GET'],
 

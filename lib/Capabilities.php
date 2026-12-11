@@ -7,7 +7,7 @@ namespace OCA\ExpenseCheck;
 use OCA\ExpenseCheck\Service\LicenseService;
 use OCA\ExpenseCheck\Service\SettingsService;
 use OCP\App\IAppManager;
-use OCP\Capabilities\ICapability;
+use OCP\Capabilities\IPublicCapability;
 
 /**
  * ExpenseCheck capabilities (OCS /ocs/v2.php/cloud/capabilities).
@@ -21,7 +21,7 @@ use OCP\Capabilities\ICapability;
  *    draft-ingress endpoint (spec §12.5) — capability-detected, never
  *    probed by 404.
  */
-class Capabilities implements ICapability
+class Capabilities implements IPublicCapability
 {
 	/** Companion wire contract this server speaks. Bump on breaking change. */
 	public const COMPANION_CONTRACT = 1;
@@ -46,6 +46,13 @@ class Capabilities implements ICapability
 		}
 
 		return [
+			// Suite conveyor FM-01: versioned read facade so siblings can
+			// aggregate act-only attention items (class-guarded probing).
+			'check' => [
+				'attention' => [
+					'facadeVersion' => 1,
+				],
+			],
 			'expensecheck' => [
 				'version' => $this->appManager->getAppVersion('expensecheck'),
 				'features' => [

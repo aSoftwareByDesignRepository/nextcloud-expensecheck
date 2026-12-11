@@ -855,6 +855,22 @@ OC.L10N.register(
 	"Your organisation restricts ExpenseCheck access. You are not on the allowed-users list and you are not a member of any allowed group." : "Dina organisation begränsar åtkomsten till ExpenseCheck. finns inte på listan över tillåtna användare och är inte medlem i någon tillåten grupp.",
 	"Your settlement export finished building. Open ExpenseCheck to download it." : "Din avräkningsexport är klar. Öppna ExpenseCheck för att hämta den.",
 	"{n} pending" : "{n} väntande",
-	"… and %n more" : "… och %n till"
+	"… and %n more" : "… och %n till",
+	"Connected apps" : "Anslutna appar",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "App",
+	"Live" : "Aktiv",
+	"Not installed \/ integration not available" : "Inte installerad \/ integrationen är inte tillgänglig",
+	"Needs attention" : "Behöver åtgärd",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "Försök igen nu",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck (arbetstid)",
+	"MobilityCheck (trips & logbook)" : "MobilityCheck (resor & körjournal)",
+	"CustomerCheck (customers)" : "CustomerCheck (kunder)",
+	"InvoiceCheck (invoices)" : "InvoiceCheck (fakturor)",
+	"Draft claims to submit" : "Draft claims to submit",
+	"Claims awaiting your approval" : "Claims awaiting your approval"
 	}
 );

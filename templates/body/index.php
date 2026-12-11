@@ -32,6 +32,42 @@ $statusLabels = [
 		</section>
 	<?php endif; ?>
 
+	<?php
+	// Suite conveyor FM-02: act-only attention items, hidden at zero.
+	$expAttentionItems = is_array($_['attentionItems'] ?? null) ? $_['attentionItems'] : [];
+	$expAttentionLabels = [
+		'attention.claim_drafts' => $l->t('Draft claims to submit'),
+		'attention.claims_awaiting_approval' => $l->t('Claims awaiting your approval'),
+	];
+	?>
+	<?php if ($expAttentionItems !== []): ?>
+	<section class="exp-panel exp-attention" id="exp-attention" aria-labelledby="exp-attention-title">
+		<h3 id="exp-attention-title"><?php p($l->t('Needs attention')); ?></h3>
+		<?php if (empty($_['attentionTeacherDismissed'])): ?>
+		<p class="exp-attention__teacher" id="exp-attention-teacher">
+			<?php p($l->t('Items that need your decision. Nothing counts until you confirm.')); ?>
+			<button type="button" class="button exp-attention__teacher-dismiss" data-attention-teacher-dismiss aria-label="<?php p($l->t('Dismiss')); ?>"><?php p($l->t('Dismiss')); ?></button>
+		</p>
+		<?php endif; ?>
+		<ul class="exp-attention__list" role="status">
+			<?php foreach ($expAttentionItems as $expAtt): ?>
+				<?php
+				$expAttCount = max(0, (int)($expAtt['count'] ?? 0));
+				$expAttLabelKey = (string)($expAtt['labelKey'] ?? '');
+				$expAttLabel = $expAttentionLabels[$expAttLabelKey] ?? $expAttLabelKey;
+				$expAttUrl = (string)($expAtt['url'] ?? '');
+				?>
+				<li class="exp-attention__item">
+					<a class="exp-attention__link" href="<?php p($expAttUrl); ?>">
+						<span class="exp-attention__count" aria-hidden="true"><?php p((string)$expAttCount); ?></span>
+						<span class="exp-attention__label"><?php p($expAttLabel); ?></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</section>
+	<?php endif; ?>
+
 	<div class="exp-stat-strip" role="list" aria-label="<?php p($l->t('Your numbers')); ?>">
 		<a class="exp-stat-tile exp-stat-tile--primary" role="listitem"
 			href="<?php p($_['urls']['inbox'] ?? '#'); ?>">

@@ -74,7 +74,9 @@ class Application extends App implements IBootstrap
 				$c->get(\OCA\ExpenseCheck\Agent\AgentAuditMapper::class),
 				$c->get(\Psr\Log\LoggerInterface::class),
 				'expensecheck',
-				$c->query(\OCA\ExpenseCheck\Agent\AgentWebhookDispatcher::class)
+				$c->query(\OCA\ExpenseCheck\Agent\AgentWebhookDispatcher::class),
+				$c->get(\OCA\ExpenseCheck\Agent\AgentAccessGate::class),
+				$c->get(\OCP\L10N\IFactory::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\ExpenseCheck\Middleware\AgentAuthMiddleware::class);

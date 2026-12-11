@@ -123,3 +123,4 @@ transferApi#export|POST|/api/admin/transfer/export|
 transferApi#preview|POST|/api/admin/transfer/preview|
 transferApi#reconcile|POST|/api/admin/transfer/reconcile|
 transferApi#status|GET|/api/admin/transfer/status|
+page#dismissAttentionTeacher|POST|/attention-teacher/dismiss|

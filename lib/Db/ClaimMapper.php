@@ -75,6 +75,28 @@ class ClaimMapper extends QBMapper
 		return $this->findEntities($qb);
 	}
 
+	/**
+	 * Aggregate count of one user's claims in the given statuses
+	 * (check.attention — O(1), no row hydration).
+	 *
+	 * @param list<string> $statuses
+	 */
+	public function countByUserAndStatuses(string $uid, array $statuses): int
+	{
+		if ($statuses === []) {
+			return 0;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*', 'cnt'))
+			->from($this->getTableName())
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
+			->andWhere($qb->expr()->in('status', $qb->createNamedParameter($statuses, IQueryBuilder::PARAM_STR_ARRAY)));
+		$result = $qb->executeQuery();
+		$count = (int)($result->fetchOne() ?: 0);
+		$result->closeCursor();
+		return $count;
+	}
+
 	/** @return list<Claim> */
 	public function findByStatus(string $status): array
 	{

@@ -30,6 +30,8 @@ $expSectionUrls = (array)($_['settingsSectionUrls'] ?? []);
 		<?php include __DIR__ . '/../parts/settings/agent.php'; ?>
 	<?php elseif ($expSection === 'support'): ?>
 		<?php include __DIR__ . '/../parts/settings/support.php'; ?>
+	<?php elseif ($expSection === 'connected-apps'): ?>
+		<?php include __DIR__ . '/../parts/settings/connected-apps.php'; ?>
 	<?php else: ?>
 		<div id="exp-settings-body" aria-live="polite"></div>
 	<?php endif; ?>

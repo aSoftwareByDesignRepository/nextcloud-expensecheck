@@ -726,4 +726,21 @@
 		markFieldError: markFieldError,
 		clearFieldError: clearFieldError
 	};
+
+	/* FM-02 one-teacher: dismiss persists server-side (own user value) so the
+	   line never repeats for this user; rollback + error toast on failure. */
+	document.addEventListener('click', function (ev) {
+		var btn = ev.target && ev.target.closest ? ev.target.closest('[data-attention-teacher-dismiss]') : null;
+		if (!btn) return;
+		var teacher = btn.closest('p');
+		if (teacher) { teacher.hidden = true; }
+		var rollback = function () {
+			if (teacher) { teacher.hidden = false; }
+			toast('error', t('Something went wrong. Please try again.'));
+		};
+		fetch(OC.generateUrl('/apps/expensecheck/attention-teacher/dismiss'), {
+			method: 'POST', credentials: 'same-origin',
+			headers: { 'requesttoken': requestToken(), 'Accept': 'application/json' }
+		}).then(function (res) { if (!res.ok) { rollback(); } }).catch(rollback);
+	});
 })();

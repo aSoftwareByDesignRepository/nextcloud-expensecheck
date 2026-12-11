@@ -855,6 +855,22 @@ OC.L10N.register(
 	"Your organisation restricts ExpenseCheck access. You are not on the allowed-users list and you are not a member of any allowed group." : "贵组织限制了 ExpenseCheck 访问。您不在允许用户列表中，也不属于任何允许的群组。",
 	"Your settlement export finished building. Open ExpenseCheck to download it." : "您的结算导出已生成。请打开 ExpenseCheck 下载。",
 	"{n} pending" : "{n} 待处理 项",
-	"… and %n more" : "……还有 %n 条"
+	"… and %n more" : "……还有 %n 条",
+	"Connected apps" : "已连接的应用",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "应用",
+	"Live" : "已启用",
+	"Not installed \/ integration not available" : "未安装 \/ 集成不可用",
+	"Needs attention" : "需要处理",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "立即重试",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck（工作时间）",
+	"MobilityCheck (trips & logbook)" : "MobilityCheck（行程与行车记录）",
+	"CustomerCheck (customers)" : "CustomerCheck（客户）",
+	"InvoiceCheck (invoices)" : "InvoiceCheck（发票）",
+	"Draft claims to submit" : "Draft claims to submit",
+	"Claims awaiting your approval" : "Claims awaiting your approval"
 	}
 );

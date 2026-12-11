@@ -908,6 +908,22 @@
 		"Your organisation restricts ExpenseCheck access. You are not on the allowed-users list and you are not a member of any allowed group.": "Su organización restringe el acceso a ExpenseCheck. No está en la lista de usuarios permitidos y no es miembro de ningún grupo permitido.",
 		"Your settlement export finished building. Open ExpenseCheck to download it.": "Su exportación de liquidación está lista. Abra ExpenseCheck para descargarla.",
 		"{n} pending": "{n} pendientes",
-		"… and %n more": "… y %n más"
+		"… and %n more": "… y %n más",
+		"Connected apps": "Aplicaciones conectadas",
+		"Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+		"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+		"No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+		"App": "App",
+		"Live": "Activo",
+		"Not installed / integration not available": "No instalada / integración no disponible",
+		"Needs attention": "Necesita atención",
+		"Items that need your decision. Nothing counts until you confirm.": "Items that need your decision. Nothing counts until you confirm.",
+		"Retry now": "Reintentar ahora",
+		"ArbeitszeitCheck (working time)": "ArbeitszeitCheck (tiempo de trabajo)",
+		"MobilityCheck (trips & logbook)": "MobilityCheck (viajes & diario)",
+		"CustomerCheck (customers)": "CustomerCheck (clientes)",
+		"InvoiceCheck (invoices)": "InvoiceCheck (facturas)",
+		"Draft claims to submit": "Draft claims to submit",
+		"Claims awaiting your approval": "Claims awaiting your approval"
 	}
 }

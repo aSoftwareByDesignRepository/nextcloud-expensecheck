@@ -911,3 +911,14 @@
 .exp-chipbar--sections .exp-chipbar__chip {
 	flex: 0 0 auto;
 }
+
+/* Suite conveyor FM-02: needs-attention banner (hidden at zero). */
+.exp-attention__list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.exp-attention__teacher { color: var(--color-text-maxcontrast); margin: 0 0 8px; }
+.exp-attention__teacher-dismiss { margin-inline-start: 8px; }
+.exp-attention { margin-bottom: 16px; }
+.exp-attention__label { flex: 1; }
+.exp-attention__item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.exp-attention__link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+.exp-attention__link:focus-visible { outline: 2px solid var(--color-primary-element, Highlight); outline-offset: 2px; }
+.exp-attention__count { font-weight: 700; }

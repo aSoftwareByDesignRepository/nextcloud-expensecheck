@@ -851,6 +851,22 @@ OC.L10N.register(
 	"Your organisation restricts ExpenseCheck access. You are not on the allowed-users list and you are not a member of any allowed group." : "Ваша организация ограничивает доступ к ExpenseCheck. Вас нет в списке разрешённых пользователей и вы не член ни одной разрешённой группы.",
 	"Your settlement export finished building. Open ExpenseCheck to download it." : "Ваш экспорт расчёта готов. Откройте ExpenseCheck для скачивания.",
 	"{n} pending" : "{n} ",
-	"… and %n more" : "… и ещё %n"
+	"… and %n more" : "… и ещё %n",
+	"Connected apps" : "Подключённые приложения",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "Приложение",
+	"Live" : "Активно",
+	"Not installed \/ integration not available" : "Не установлено \/ интеграция недоступна",
+	"Needs attention" : "Требуется внимание",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "Повторить сейчас",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck (рабочее время)",
+	"MobilityCheck (trips & logbook)" : "MobilityCheck (поездки и журнал)",
+	"CustomerCheck (customers)" : "CustomerCheck (клиенты)",
+	"InvoiceCheck (invoices)" : "InvoiceCheck (счета)",
+	"Draft claims to submit" : "Draft claims to submit",
+	"Claims awaiting your approval" : "Claims awaiting your approval"
 	}
 );

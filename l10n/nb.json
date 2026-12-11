@@ -908,6 +908,22 @@
 		"Your organisation restricts ExpenseCheck access. You are not on the allowed-users list and you are not a member of any allowed group.": "Organisasjonen din begrenser ExpenseCheck-tilgang. Du er ikke på listen over tillatte brukere, og er ikke medlem av noen tillatte grupper.",
 		"Your settlement export finished building. Open ExpenseCheck to download it.": "Oppgjørseksporten din er ferdig. Åpne ExpenseCheck for å laste den ned.",
 		"{n} pending": "{n} ventende",
-		"… and %n more": "… og %n til"
+		"… and %n more": "… og %n til",
+		"Connected apps": "Tilkoblede apper",
+		"Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+		"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+		"No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+		"App": "App",
+		"Live": "Aktiv",
+		"Not installed / integration not available": "Ikke installert / integrasjon ikke tilgjengelig",
+		"Needs attention": "Krever handling",
+		"Items that need your decision. Nothing counts until you confirm.": "Items that need your decision. Nothing counts until you confirm.",
+		"Retry now": "Prøv igjen nå",
+		"ArbeitszeitCheck (working time)": "ArbeitszeitCheck (arbeidstid)",
+		"MobilityCheck (trips & logbook)": "MobilityCheck (turer & loggbok)",
+		"CustomerCheck (customers)": "CustomerCheck (kunder)",
+		"InvoiceCheck (invoices)": "InvoiceCheck (fakturaer)",
+		"Draft claims to submit": "Draft claims to submit",
+		"Claims awaiting your approval": "Claims awaiting your approval"
 	}
 }

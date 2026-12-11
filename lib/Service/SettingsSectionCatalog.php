@@ -14,7 +14,7 @@ use OCP\IL10N;
  */
 final class SettingsSectionCatalog
 {
-	public const SLUGS = ['general', 'access', 'agent', 'transfer', 'support'];
+	public const SLUGS = ['general', 'access', 'agent', 'transfer', 'support', 'connected-apps'];
 
 	/**
 	 * @return array<string,string> slug => localized label
@@ -27,6 +27,7 @@ final class SettingsSectionCatalog
 			'agent' => $l10n->t('AI access (MCP)'),
 			'transfer' => $l10n->t('Transfer'),
 			'support' => $l10n->t('Support & us'),
+			'connected-apps' => $l10n->t('Connected apps'),
 		];
 	}
 }
