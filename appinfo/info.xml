@@ -14,7 +14,7 @@
 	<summary lang="nl">Dien onkosten van medewerkers in uw Nextcloud in, keur ze goed en vergoed ze, met bonnen, kilometers en dagvergoedingen</summary>
 	<summary lang="pt">Submetam, aprovem e reembolsem despesas de colaboradores no vosso Nextcloud com recibos, quilometragem e diárias.</summary>
 	<summary lang="pt-br">Envie, aprove e reembolse despesas de funcionários: recibos, quilometragem e diárias no seu Nextcloud</summary>
-	<summary lang="da">Indsend, godkend og refunder medarbejderudgifter: kvitteringer, kilometertilskud og dagpenge i din Nextcloud</summary>
+	<summary lang="da">Indsend, godkend og refunder medarbejderudgifter i Jeres Nextcloud med kvitteringer, kilometertilskud og dagpenge.</summary>
 	<summary lang="sv">Skicka in, godkänn och ersätt medarbetares utlägg i er Nextcloud med kvitton, körersättning och traktamente.</summary>
 	<summary lang="nb">Send inn, godkjenn og refunder ansattes utlegg: kvitteringer, kjøregodtgjørelse og diett i din Nextcloud</summary>
 	<summary lang="pl">Proszę składać, zatwierdzać i zwracać wydatki pracowników w Państwa Nextcloud z paragonami, kilometrówką i dietami.</summary>
@@ -239,30 +239,31 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# Indsend. Godkend. Refunder. Med spor.
+# Indsend, godkend og refunder medarbejderudgifter med et komplet revisionsspor
 
-ExpenseCheck kører medarbejderudgiftsrefusion inde i din selv-hostede Nextcloud: kvitteringsudlæg med fotos, kilometertilskud og dagpenge via et admin-styret takstkatalog, konfigurerbare flertrins-godkendelseskæder, en økonomi-afviklingskø med CSV/ODS-eksport og en hash-kædet audit-journal, der kun kan tilføres.
+Kør refusion af medarbejderudgifter inde i Jeres selvhostede Nextcloud med ExpenseCheck: indsend kvitteringsudlæg med fotos, kilometertilskud og dagpenge via et administratorstyret takstkatalog, følg konfigurerbare godkendelseskæder i flere trin, afvikl udlæg i en økonomikø med CSV/ODS-eksport, og før en hashkædet revisionsjournal, som kun kan tilføres.
 
-**Gratis webapp** (AGPL-3.0-or-later). Den officielle Android-ledsager er et licenseret tilvalg (pladser).
+Brug webappen gratis — ingen licensafgift (AGPL-3.0-or-later). Licensér den officielle Android-ledsagerapp separat som et tillæg (licenspladser).
 
-## Derfor installerer teams den
+## Derfor installerer teams appen
 
-- **Udlæg på under et minut**: kvitterings-, kilometer-, dagpenge- og fasttakstlinjer; kvitteringsindbakke til at capture først
-- **Godkendelseskæder som din org definerer**: 1..N trin pr. gruppe, navngiven person eller leder; routing efter beløb eller kategori
-- **En økonomikø der stemmer**: batch-afvikling med betalingsreferencer; CSV/ODS-eksport sikret mod formel-injektion
-- **Bøger der ikke omskrives i stilhed**: afviklede udlæg uforanderlige, periodeafslutning, hver beslutning i en kædet journal
-- **Jurisdiktionsneutral**: hver takst, kategori, momsmodus og godkendelsesregel konfigureres af admin; ingen lovlogik medfølger
+- **Udlæg på under et minut**: kvitterings-, kilometer-, dagpenge- og fasttakstlinjer; kvitteringsindbakke til registrering først
+- **Godkendelseskæder, som Jeres organisation definerer**: 1..N trin pr. gruppe, navngiven bruger eller nærmeste leder; routing efter beløb eller kategori
+- **En økonomikø, som afstemmer**: samlet afvikling med betalingsreferencer; CSV/ODS-eksport sikret mod formelinjektion
+- **Bøger, som ikke kan omskrives i stilhed**: afviklede udlæg er uforanderlige, periodeafslutning, hver beslutning i en hashkædet journal
+- **Uafhængig af jurisdiktion**: hver takst, kategori, momsmodus og godkendelsesregel konfigureres af administratoren; ingen lovlogik medleveres
+- **Indbygget i suiten**: valgfrie links til forretningsrejser i ArbeitszeitCheck, når søsterappen er installeret
 
 ## Klare grænser
 
 - Eksport er grænsen: ExpenseCheck udfører aldrig betalinger.
-- Ingen OCR-/AI-kvitteringsscanning; ingen bank- eller kort-feeds.
-- Audit-poster kan kun tilføres.
-- Erklærede databaser: MySQL og PostgreSQL.
+- Ingen OCR-/AI-kvitteringsscanning; ingen bank- eller kortfeeds.
+- Revisionposter kan kun tilføres.
+- Deklarerede databaser: MySQL og PostgreSQL.
 
 ## Feedback er velkommen
 
-Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) eller skriv til info@software-by-design.de. Jeres feedback former direkte det, vi bygger næste gang.
+Vi forbedrer appen med brug i praksis. Fejlrapporter, ujævnheder og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues), eller skriv til info@software-by-design.de. Jeres feedback former direkte, hvad vi bygger næste gang.
 
 ## Krav
 
