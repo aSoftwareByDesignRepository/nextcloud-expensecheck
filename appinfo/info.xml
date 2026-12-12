@@ -16,7 +16,7 @@
 	<summary lang="pt-br">Envie, aprove e reembolse despesas de funcionários: recibos, quilometragem e diárias no seu Nextcloud</summary>
 	<summary lang="da">Indsend, godkend og refunder medarbejderudgifter i Jeres Nextcloud med kvitteringer, kilometertilskud og dagpenge.</summary>
 	<summary lang="sv">Skicka in, godkänn och ersätt medarbetares utlägg i er Nextcloud med kvitton, körersättning och traktamente.</summary>
-	<summary lang="nb">Send inn, godkjenn og refunder ansattes utlegg: kvitteringer, kjøregodtgjørelse og diett i din Nextcloud</summary>
+	<summary lang="nb">Send inn, godkjenn og refunder ansattes utlegg i deres Nextcloud med kvitteringer, kjøregodtgjørelse og diett</summary>
 	<summary lang="pl">Proszę składać, zatwierdzać i zwracać wydatki pracowników w Państwa Nextcloud z paragonami, kilometrówką i dietami.</summary>
 	<summary lang="tr">Çalışan masraflarını gönderin, onaylayın ve geri ödeyin: fişler, kilometre ve harcırah Nextcloud'unuzda</summary>
 	<summary lang="ru">Подача, согласование и возмещение расходов сотрудников: чеки, километраж и суточные в вашем Nextcloud</summary>
@@ -301,30 +301,31 @@ Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnhete
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# Send inn. Godkjenn. Refunder. Med spor.
+# Send inn, godkjenn og refunder ansattes utlegg med et komplett revisjonsspor
 
-ExpenseCheck kjører ansattes utleggsrefusjon inne i din selv-hostede Nextcloud: kvitteringsutlegg med bilder, kjøregodtgjørelse og diett via et admin-drevet satskatalog, konfigurerbare flertrinns godkjenningskjeder, en økonomi-oppgjørskø med CSV/ODS-eksport og en hash-kjedet revisjonsjournal som bare kan tilføyes.
+Kjør refusjon av ansattes utlegg inne i deres selvhostede Nextcloud med ExpenseCheck: send inn kvitteringskrav med bilder, kjøregodtgjørelse og diett via en sats-katalog administrert av administrator, følg konfigurerbare godkjenningskjeder i flere trinn, gjør opp krav i en økonomikø med CSV-/ODS-eksport, og før en revisjonsjournal som bare kan tilføyes og er hash-kjedet.
 
-**Gratis webapp** (AGPL-3.0-or-later). Den offisielle Android-følgesvennen er et lisensiert tillegg (plasser).
+Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later). Lisensier den offisielle Android-appen separat som et tillegg (setelisenser).
 
 ## Derfor installerer team den
 
-- **Utlegg på under ett minutt**: kvitterings-, kilometer-, diett- og fastlinjer; kvitteringsinnboks for fang-først-arkivering
-- **Godkjenningskjeder organisasjonen din definerer**: 1..N trinn per gruppe, navngitt person eller leder; ruting etter beløp eller kategori
-- **En økonomikø som stemmer**: batch-oppgjør med betalingsreferanser; CSV/ODS-eksport sikret mot formel-injeksjon
-- **Bøker som ikke omskrives i stillhet**: oppgjorte utlegg uforanderlige, periodestenging, hver beslutning i en kjedet journal
-- **Jurisdiksjonsnøytral**: hver sats, kategori, skattemodus og godkjenningsregel konfigureres av admin; ingen lovlogikk medfølger
+- **Krav på under ett minutt**: kvitterings-, kilometer-, diett- og faste linjer; kvitteringsinnboks for fang-først-arkivering
+- **Godkjenningskjeder organisasjonen deres definerer**: 1..N trinn etter gruppe, navngitt bruker eller nærmeste leder; ruting etter beløp/kategori
+- **En økonomikø som stemmer**: batchoppgjør med betalingsreferanser; CSV-/ODS-eksport sikret mot formelinjeksjon
+- **Bøker som ikke kan skrives om i stillhet**: oppgjorte krav er uforanderlige, periodeavslutning, hver beslutning i en hash-kjedet journal
+- **Jurisdiksjonsuavhengig**: hver sats, kategori, skattemodus og godkjenningsregel konfigureres av administrator; ingen lovlogikk følger med
+- **Suite-nativ**: valgfrie lenker til forretningsreiser i ArbeitszeitCheck når søsterappen er installert
 
 ## Klare grenser
 
 - Eksport er grensen: ExpenseCheck utfører aldri betalinger.
-- Ingen OCR-/AI-kvitteringsskanning; ingen bank- eller kortfeeds.
+- Ingen OCR-/KI-skanning av kvitteringer; ingen bank- eller kortfeeds.
 - Revisjonsposter kan bare tilføyes.
-- Erklærte databaser: MySQL og PostgreSQL.
+- Deklarerte databaser: MySQL og PostgreSQL.
 
-## Feedback er velkommen
+## Tilbakemeldinger er velkomne
 
-Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjoner og idéer hjelper. Åpne en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingen deres former direkte det vi bygger videre.
+Vi forbedrer denne appen gjennom bruk i praksis. Feilrapporter, grove kanter og idéer hjelper. Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingene deres former direkte det vi bygger videre.
 
 ## Krav
 
