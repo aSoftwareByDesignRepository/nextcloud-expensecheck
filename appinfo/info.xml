@@ -10,7 +10,7 @@
 	<summary lang="de">Reichen Sie Spesen ein, lassen Sie sie freigeben und erstatten Sie sie – mit Belegen, Kilometergeld und Pauschalen in Ihrer Nextcloud</summary>
 	<summary lang="fr">Soumettez, approuvez et remboursez les notes de frais des employés dans votre Nextcloud avec reçus, kilométrage et indemnités journalières</summary>
 	<summary lang="es">Presente, apruebe y reembolse gastos de empleados en su Nextcloud con recibos, kilometraje y dietas.</summary>
-	<summary lang="it">Invia, approva e rimborsa le spese dei dipendenti: ricevute, chilometraggio e diarie nella tua Nextcloud</summary>
+	<summary lang="it">Presenti, approvi e rimborsi le spese dei dipendenti nella Sua Nextcloud con ricevute, chilometraggio e diaria.</summary>
 	<summary lang="nl">Dien onkosten van medewerkers in uw Nextcloud in, keur ze goed en vergoed ze, met bonnen, kilometers en dagvergoedingen</summary>
 	<summary lang="pt">Submeta, aprove e reembolse despesas de colaboradores: recibos, quilometragem e diárias no seu Nextcloud</summary>
 	<summary lang="pt-br">Envie, aprove e reembolse despesas de funcionários: recibos, quilometragem e diárias no seu Nextcloud</summary>
@@ -146,30 +146,31 @@ Mejoramos esta aplicación con el uso real. Los informes de errores, las asperez
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL o PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# Dichiara. Approva. Rimborsa. Con traccia.
+# Presenti, approvi e rimborsi le spese dei dipendenti con una traccia di audit completa
 
-ExpenseCheck gestisce il rimborso delle spese dei dipendenti dentro il tuo Nextcloud self-hosted: note spese con foto, chilometraggio e diarie tramite un catalogo tariffe gestito dall'admin, catene di approvazione configurabili a più passi, coda di liquidazione per la contabilità con export CSV/ODS e un journal di audit hash-chained in sola aggiunta.
+Gestisca il rimborso delle spese dei dipendenti all’interno della Sua Nextcloud auto-ospitata con ExpenseCheck: presenti richieste di rimborso con foto delle ricevute, chilometraggio e diaria tramite un catalogo di tariffe gestito dall’amministratore, segua catene di approvazione a più passi configurabili, liquidi le richieste in una coda finanziaria con export CSV/ODS e conservi un registro di audit in sola aggiunta collegato tramite hash.
 
-**App web gratuita** (AGPL-3.0-or-later). Il companion Android ufficiale è un add-on con licenza (posti).
+Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later). Acquisisca separatamente la licenza per il companion Android ufficiale come componente aggiuntivo (posti).
 
 ## Perché i team lo installano
 
-- **Nota in meno di un minuto**: righe ricevuta, chilometraggio, diaria e forfait; inbox ricevute per acquisire prima
-- **Catene di approvazione che definisci tu**: 1..N passi per gruppo, persona o manager; instradamento per importo o categoria
-- **Una coda contabilità che quadra**: liquidazioni in batch con riferimenti di pagamento; export CSV/ODS sicuro contro l'injection di formule
-- **Libri che non si riscrivono in silenzio**: note liquidate immutabili, chiusura del periodo, ogni decisione in un journal concatenato
-- **Indipendente dalla giurisdizione**: ogni tariffa, categoria, regime fiscale e regola di approvazione è configurata dall'admin; nessuna logica di legge inclusa
+- **Richieste in meno di un minuto**: righe per ricevuta, chilometraggio, diaria e forfait; inbox delle ricevute per l’acquisizione prima della classificazione
+- **Catene di approvazione definite dalla Sua organizzazione**: da 1 a N passi per gruppo, utente nominato o responsabile diretto; instradamento per importo/categoria
+- **Una coda finanziaria che quadra**: liquidazione in blocco con riferimenti di pagamento; export CSV/ODS sicuro contro l’injection di formule
+- **Libri che non possono essere riscritti in silenzio**: richieste liquidate immutabili, chiusura del periodo, ogni decisione in un registro collegato tramite hash
+- **Indipendente dalla giurisdizione**: ogni tariffa, categoria, modalità fiscale e regola di approvazione è configurata dall’amministratore; nessuna logica statutaria è inclusa
+- **Nativo della suite**: collegamenti opzionali ai viaggi di lavoro di ArbeitszeitCheck quando l’app affina è installata
 
 ## Limiti chiari
 
-- L'export è il confine: ExpenseCheck non esegue mai pagamenti.
-- Nessuna scansione OCR/AI delle ricevute; nessun feed bancario o carte.
+- L’export è il confine: ExpenseCheck non esegue mai pagamenti.
+- Nessuna scansione OCR/AI delle ricevute; nessun feed bancario o di carte.
 - Le voci di audit sono in sola aggiunta.
 - Database dichiarati: MySQL e PostgreSQL.
 
 ## Feedback benvenuto
 
-Miglioriamo questa app con l'uso reale. Segnalazioni di bug, attriti e idee aiutano. Aprite una GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) o scrivete a info@software-by-design.de. Il vostro feedback guida direttamente ciò che costruiamo dopo.
+Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Apra una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) o scriva a info@software-by-design.de. Il Suo feedback orienta direttamente ciò che costruiremo in seguito.
 
 ## Requisiti
 
