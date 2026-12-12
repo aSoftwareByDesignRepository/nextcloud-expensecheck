@@ -857,20 +857,22 @@ OC.L10N.register(
 	"{n} pending" : "{n} 待處理 項",
 	"… and %n more" : "……還有 %n 筆",
 	"Connected apps" : "已連線的應用程式",
-	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
-	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
-	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"Which other Check apps are installed and whether the connection is live." : "哪些其他 Check 應用程式已安裝，以及連線是否已啟用。",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "當其他 Check 應用程式已安裝時，本應用程式可與之連線。此處沒有任何必填項——本應用程式可獨立運作。",
+	"No other Check apps installed. When you add more, they show up here automatically." : "尚未安裝其他 Check 應用程式。新增後，它們會自動顯示在此處。",
 	"App" : "應用程式",
 	"Live" : "已啟用",
 	"Not installed \/ integration not available" : "未安裝 \/ 整合無法使用",
 	"Needs attention" : "需要處理",
-	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Items that need your decision. Nothing counts until you confirm." : "需要您決定的事項。未經您確認，一概不計入。",
 	"Retry now" : "立即重試",
 	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck（工作時間）",
 	"MobilityCheck (trips & logbook)" : "MobilityCheck（行程與行車記錄）",
 	"CustomerCheck (customers)" : "CustomerCheck（客戶）",
 	"InvoiceCheck (invoices)" : "InvoiceCheck（發票）",
-	"Draft claims to submit" : "Draft claims to submit",
-	"Claims awaiting your approval" : "Claims awaiting your approval"
+	"Draft claims to submit" : "待提交的報銷單草稿",
+	"Claims awaiting your approval" : "待您核准的報銷單",
+	"Revoke webhook endpoint?" : "撤銷 Webhook 端點？",
+	"Rotate token?" : "輪替權杖？"
 	}
 );
