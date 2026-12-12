@@ -11,7 +11,7 @@
 	<summary lang="fr">Soumettez, approuvez et remboursez les notes de frais des employés dans votre Nextcloud avec reçus, kilométrage et indemnités journalières</summary>
 	<summary lang="es">Presente, apruebe y reembolse gastos de empleados en su Nextcloud con recibos, kilometraje y dietas.</summary>
 	<summary lang="it">Invia, approva e rimborsa le spese dei dipendenti: ricevute, chilometraggio e diarie nella tua Nextcloud</summary>
-	<summary lang="nl">Declaraties indienen, goedkeuren en vergoeden: bonnen, kilometers en dagvergoedingen in uw Nextcloud</summary>
+	<summary lang="nl">Dien onkosten van medewerkers in uw Nextcloud in, keur ze goed en vergoed ze, met bonnen, kilometers en dagvergoedingen</summary>
 	<summary lang="pt">Submeta, aprove e reembolse despesas de colaboradores: recibos, quilometragem e diárias no seu Nextcloud</summary>
 	<summary lang="pt-br">Envie, aprove e reembolse despesas de funcionários: recibos, quilometragem e diárias no seu Nextcloud</summary>
 	<summary lang="da">Indsend, godkend og refunder medarbejderudgifter: kvitteringer, kilometertilskud og dagpenge i din Nextcloud</summary>
@@ -176,30 +176,31 @@ Miglioriamo questa app con l'uso reale. Segnalazioni di bug, attriti e idee aiut
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL o PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# Indienen. Goedkeuren. Vergoeden. Met een spoor.
+# Dien onkosten van medewerkers in, keur goed en vergoed ze, met een volledig auditspoor
 
-ExpenseCheck regelt onkostenvergoeding voor werknemers binnen uw zelf-gehoste Nextcloud: bondeclaraties met foto's, kilometers en dagvergoedingen via een door de admin beheerde tariefcatalogus, configureerbare meerstaps-goedkeuringsketens, een financiële afwikkelqueue met CSV/ODS-export en een hash-gekoppeld, alleen-toevoegend auditjournaal.
+Beheer de vergoeding van onkosten van medewerkers in uw zelfgehoste Nextcloud met ExpenseCheck: dien declaraties voor bonnen met foto’s, kilometers en dagvergoedingen in via een door een beheerder beheerde tariefcatalogus, volg configureerbare goedkeuringsketens met meerdere stappen, verreken declaraties in een financiële wachtrij met CSV/ODS-export en bewaar een append-only, hash-geketend auditjournaal.
 
-**Gratis webapp** (AGPL-3.0-or-later). De officiële Android-companion is een gelicenseerde add-on (seats).
+Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Licentieer de officiële Android-app apart als add-on (seats).
 
-## Waarom teams het installeren
+## Waarom teams de app installeren
 
-- **Declaratie in minder dan een minuut**: bon-, kilometer-, dagvergoeding- en vasttariefregels; bonneninbox voor eerst vastleggen
-- **Goedkeuringsketens die uw organisatie definieert**: 1..N stappen per groep, persoon of manager; routing op bedrag of categorie
-- **Een financiële queue die klopt**: batch-afwikkeling met betalingsreferenties; CSV/ODS-export beveiligd tegen formule-injectie
-- **Boeken die niet stilletjes worden herschreven**: afgewikkelde declaraties onveranderbaar, periodeafsluiting, elke beslissing in een geketend journaal
-- **Jurisdictie-onafhankelijk**: elk tarief, elke categorie, belastingmodus en goedkeuringsregel wordt door de admin geconfigureerd; geen wettelijke logica meegeleverd
+- **Declareer in minder dan een minuut**: regels voor bonnen, kilometers, dagvergoedingen en vaste bedragen; een inbox voor bonnen om eerst vast te leggen en daarna in te dienen
+- **Richt goedkeuringsketens in zoals uw organisatie ze definieert**: 1..N stappen per groep, benoemde gebruiker of leidinggevende; routering op bedrag of categorie
+- **Verreken via een financiële wachtrij die klopt**: batchverrekening met betalingsreferenties; CSV/ODS-export beveiligd tegen formule-injectie
+- **Voorkom dat boeken stilzwijgend worden herschreven**: verrekende declaraties zijn onveranderlijk, met periodeafsluiting en elke beslissing in een hash-geketend journaal
+- **Werk jurisdictie-onafhankelijk**: elk tarief, elke categorie, belastingmodus en goedkeuringsregel wordt door een beheerder ingesteld; er wordt geen wettelijke logica meegeleverd
+- **Koppel naadloos aan de suite**: optionele koppelingen naar dienstreizen in ArbeitszeitCheck wanneer die gerelateerde app is geïnstalleerd
 
 ## Duidelijke grenzen
 
 - Export is de grens: ExpenseCheck voert nooit betalingen uit.
-- Geen OCR-/AI-bonscan; geen bank- of kaartfeeds.
-- Auditvermeldingen zijn alleen-toevoegend.
-- Verklaarde databases: MySQL en PostgreSQL.
+- Geen OCR-/AI-scan van bonnen; geen bank- of kaartfeeds.
+- Auditvermeldingen kunnen alleen worden toegevoegd.
+- Gedeclareerde databases: MySQL en PostgreSQL.
 
 ## Feedback welkom
 
-We verbeteren deze app met gebruik in de praktijk. Bugrapporten, struikelpunten en ideeën helpen. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt mede wat we als volgende bouwen.
+Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
 
 ## Vereisten
 
