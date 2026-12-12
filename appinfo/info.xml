@@ -18,7 +18,7 @@
 	<summary lang="sv">Skicka in, godkänn och ersätt medarbetares utlägg i er Nextcloud med kvitton, körersättning och traktamente.</summary>
 	<summary lang="nb">Send inn, godkjenn og refunder ansattes utlegg i deres Nextcloud med kvitteringer, kjøregodtgjørelse og diett</summary>
 	<summary lang="pl">Proszę składać, zatwierdzać i zwracać wydatki pracowników w Państwa Nextcloud z paragonami, kilometrówką i dietami.</summary>
-	<summary lang="tr">Çalışan masraflarını gönderin, onaylayın ve geri ödeyin: fişler, kilometre ve harcırah Nextcloud'unuzda</summary>
+	<summary lang="tr">Gönderin, onaylayın ve geri ödeyin çalışan masraflarınızı Nextcloud'unuzda; makbuzlar, kilometre ve harcırahla birlikte işleyin.</summary>
 	<summary lang="ru">Подача, согласование и возмещение расходов сотрудников: чеки, километраж и суточные в вашем Nextcloud</summary>
 	<summary lang="zh-hans">提交、审批并报销员工费用：收据、里程和补贴都在您的 Nextcloud 中</summary>
 	<summary lang="zh-hant">提交、審批並報銷員工費用：收據、里程和補貼都在您的 Nextcloud 中</summary>
@@ -363,35 +363,36 @@ Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgł
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL lub PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# Bildir. Onayla. Geri öde. İziyle.
+# Gönderin, onaylayın ve geri ödeyin çalışan masraflarınızı eksiksiz denetim iziyle
 
-ExpenseCheck, çalışan masraf iadelerini kendi sunucunuzdaki Nextcloud içinde yürütür: fotoğraflı fiş talepleri, yönetici tarafından tutulan tarife kataloğuyla kilometre ve harcırah, yapılandırılabilir çok aşamalı onay zincirleri, CSV/ODS dışa aktarımlı finans ödeme kuyruğu ve yalnızca eklenen, hash zincirli bir denetim günlüğü.
+ExpenseCheck ile çalışan masraf geri ödemelerini kendi barındırdığınız Nextcloud'unuzda çalıştırın: fotoğraflı makbuz talepleri gönderin, yönetici tarafından yönetilen tarife kataloğuyla kilometre ve harcırah kullanın, yapılandırılabilir çok aşamalı onay zincirlerini izleyin, talepleri CSV/ODS dışa aktarımlı finans kuyruğunda sonuçlandırın ve yalnızca eklenen, hash zincirli denetim günlüğünü tutun.
 
-**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Resmi Android yardımcısı lisanslı bir eklentidir (koltukları).
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Resmi Android mobil uygulamasını lisans koltukları gerektiren bir eklenti olarak ayrıca lisanslayın.
 
 ## Ekipler neden kuruyor
 
-- **Bir dakikadan kısa sürede talep**: fiş, kilometre, harcırah ve sabit satırlar; önce-yakala kaydı için fiş gelen kutusu
-- **Kurumunuzun tanımladığı onay zincirleri**: grup, kişi veya yönetici başına 1..N aşama; tutar/kategori yönlendirmesi
-- **Mutabık kalan bir finans kuyruğu**: ödeme referanslı toplu ödeme; formül enjeksiyonuna karşı güvenli CSV/ODS dışa aktarımı
-- **Sessizce yeniden yazılamayan defterler**: ödenen talepler değişmez, dönem kapama, her karar zincirli günlükte
-- **Yargıdan bağımsız**: her tarife, kategori, vergi modu ve onay kuralı yönetici tarafından yapılandırılır; yasal mantık gelmez
+- **Taleplerinizi bir dakikadan kısa sürede oluşturun**: makbuz, kilometre, harcırah ve sabit satırlar; önce yakala düzenine uygun dosyalama için makbuz gelen kutusu
+- **Kuruluşunuzun tanımladığı onay zincirlerini kullanın**: grup, adlandırılmış kullanıcı veya doğrudan yönetici başına 1..N aşama; tutar/kategori yönlendirmesi
+- **Mutabık kalan bir finans kuyruğu çalıştırın**: ödeme başvurularıyla toplu ödeme; formül enjeksiyonuna karşı güvenli CSV/ODS dışa aktarımı
+- **Sessizce yeniden yazılamayan defterler tutun**: sonuçlandırılan talepler değiştirilemez, dönem kapanışı, her karar hash zincirli günlükte
+- **Yargı bölgesinden bağımsız çalışın**: her tarife, kategori, vergi modu ve onay kuralı yönetici tarafından yapılandırılır; birlikte gelen yasal mantık yoktur
+- **Paketinize özgü çalışın**: kardeş uygulama kuruluysa iş gezileri için ArbeitszeitCheck'e isteğe bağlı bağlantılar kullanın
 
 ## Net sınırlar
 
 - Dışa aktarım sınırdır: ExpenseCheck asla ödeme gerçekleştirmez.
-- OCR/AI fiş taraması yok; banka veya kart akışı yok.
-- Denetim girdileri yalnızca eklenir.
+- OCR/AI ile makbuz taraması yoktur; banka veya kart beslemesi yoktur.
+- Denetim kayıtları yalnızca eklenir.
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
-## Geri bildirim
+## Geri bildiriminizi bekleriz
 
-Bu uygulamayı gerçek kullanımdan öğrenerek geliştiriyoruz. Hata bildirimleri, pürüzler ve fikirler işimize yarar. GitHub'da bir issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) veya info@software-by-design.de adresine yazın. Görüşleriniz sıradaki işlerimizi doğrudan belirler.
+Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan şekillendirir.
 
 ## Gereksinimler
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="ru"><![CDATA[
 # Подать. Согласовать. Возместить. С журналом.
 
