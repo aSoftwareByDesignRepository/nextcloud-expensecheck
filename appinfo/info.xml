@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>expensecheck</id>
 	<name>ExpenseCheck</name>
-	<summary>Claim, approve and reimburse employee expenses: receipts, mileage and per-diem on your Nextcloud</summary>
-	<summary lang="de">Spesenabrechnung &amp; Auslagenerstattung für Mitarbeitende: Belege, Kilometergeld und Pauschalen in Ihrer Nextcloud</summary>
+	<summary>Submit, approve and reimburse employee expenses in your Nextcloud with receipts, mileage and per-diem</summary>
+	<summary lang="de">Reichen Sie Spesen ein, lassen Sie sie freigeben und erstatten Sie sie – mit Belegen, Kilometergeld und Pauschalen in Ihrer Nextcloud</summary>
 	<summary lang="fr">Notes de frais : soumettre, approuver, rembourser, reçus, kilométrage et per diem dans votre Nextcloud</summary>
 	<summary lang="es">Declaración, aprobación y reembolso de gastos de empleados: recibos, kilometraje y dietas en tu Nextcloud</summary>
 	<summary lang="it">Invia, approva e rimborsa le spese dei dipendenti: ricevute, chilometraggio e diarie nella tua Nextcloud</summary>
@@ -23,11 +23,11 @@
 	<summary lang="zh-hans">提交、审批并报销员工费用：收据、里程和补贴都在您的 Nextcloud 中</summary>
 	<summary lang="zh-hant">提交、審批並報銷員工費用：收據、里程和補貼都在您的 Nextcloud 中</summary>
 	<description><![CDATA[
-# File. Approve. Reimburse. With a trail.
+# Submit, approve and reimburse employee expenses with a complete audit trail
 
-ExpenseCheck runs employee expense reimbursement inside your self-hosted Nextcloud: receipt claims with photos, mileage and per-diem via an admin-managed rate catalog, configurable multi-step approval chains, a finance settlement queue with CSV/ODS export, and an append-only hash-chained audit journal.
+Run employee expense reimbursement inside your self-hosted Nextcloud with ExpenseCheck: submit receipt claims with photos, mileage and per-diem via an admin-managed rate catalog, follow configurable multi-step approval chains, settle claims in a finance queue with CSV/ODS export, and keep an append-only hash-chained audit journal.
 
-**Free web app** (AGPL-3.0-or-later). The official Android companion is a licensed add-on (seats).
+Use the web app free of charge — no licence fee (AGPL-3.0-or-later). License the official Android companion separately as an add-on (seats).
 
 ## Why teams install it
 
@@ -51,22 +51,21 @@ We improve this app with real-world use. Bug reports, rough edges, and ideas hel
 
 ## Requirements
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL
-	]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# Einreichen. Genehmigen. Erstatten. Mit Nachweis.
+# Reichen Sie Spesen ein, lassen Sie sie freigeben und erstatten Sie sie mit Nachweis.
 
-ExpenseCheck bildet die Spesenabrechnung für Mitarbeitende in Ihrer selbst gehosteten Nextcloud ab: Belegabrechnungen mit Fotos, Kilometergeld und Verpflegungspauschalen über einen vom Admin gepflegten Tarifkatalog, konfigurierbare mehrstufige Genehmigungsketten, eine Auszahlungswarteschlange mit CSV/ODS-Export und ein manipulationssicheres, hash-verkettetes Prüfjournal.
+ExpenseCheck bildet die Spesenabrechnung für Mitarbeitende in Ihrer selbst gehosteten Nextcloud ab: Belegabrechnungen mit Fotos, Kilometergeld und Verpflegungspauschalen über einen von der Administration gepflegten Tarifkatalog, konfigurierbare mehrstufige Genehmigungsketten, eine Auszahlungswarteschlange mit CSV/ODS-Export und ein manipulationssicheres, hash-verkettetes Prüfjournal.
 
-**Kostenlose Web-App** (AGPL-3.0-or-later). Der offizielle Android-Begleiter ist ein lizenzierter Zusatz (Sitzplätze).
+**Kostenlose Web-App** (AGPL-3.0-or-later). Die offizielle ergänzende Android-Mobile-App wird über Sitzplatz-Lizenzen freigeschaltet.
 
 ## Warum Teams es einsetzen
 
-- **Abrechnung in unter einer Minute**: Beleg-, Fahrtkosten-, Pauschal- und Flatrate-Positionen; Belegeingang für Capture-first
-- **Genehmigungsketten nach Ihren Regeln**: 1..N Stufen per Gruppe, Person oder Linienvorgesetzten; Betrags-/Kategorie-Routing
+- **Rechnen Sie in unter einer Minute ab**: Beleg-, Fahrtkosten-, Pauschal- und Festbetrag-Positionen; Belegeingang für die Erfassung vor Ort
+- **Freigabeketten nach Ihren Regeln**: 1..N Stufen per Gruppe, Person oder Linienvorgesetzten; Betrags-/Kategorie-Routing
 - **Eine Finanzqueue, die stimmt**: Auszahlungsläufe mit Zahlungsreferenz; formelsicherer CSV/ODS-Export
 - **Bücher, die nicht still umgeschrieben werden**: ausgezahlte Abrechnungen unveränderlich, Periodenabschluss, jede Entscheidung im hash-verketteten Journal
-- **Jurisdiktionsneutral**: jeder Tarif, jede Kategorie, jeder Steuermodus und jede Genehmigungsregel wird vom Admin konfiguriert; keine gesetzlichen Logiken mitgeliefert
+- **Arbeiten Sie rechtsgebietsunabhängig**: Tarif, Kategorie, Steuermodus und Freigaberegel konfiguriert Ihre Administration; gesetzliche Logik wird nicht mitgeliefert
 - **Suite-nativ**: optionale Verknüpfung mit ArbeitszeitCheck-Dienstreisen, wenn die Schwester-App installiert ist
 
 ## Klare Grenzen
