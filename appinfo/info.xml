@@ -17,7 +17,7 @@
 	<summary lang="da">Indsend, godkend og refunder medarbejderudgifter: kvitteringer, kilometertilskud og dagpenge i din Nextcloud</summary>
 	<summary lang="sv">Registrera, godkänn och ersätt anställdas utlägg: kvitton, milersättning och traktamenten i din Nextcloud</summary>
 	<summary lang="nb">Send inn, godkjenn og refunder ansattes utlegg: kvitteringer, kjøregodtgjørelse og diett i din Nextcloud</summary>
-	<summary lang="pl">Składaj, zatwierdzaj i rozliczaj wydatki pracowników: paragony, kilometrówka i diety w Twoim Nextcloud</summary>
+	<summary lang="pl">Proszę składać, zatwierdzać i zwracać wydatki pracowników w Państwa Nextcloud z paragonami, kilometrówką i dietami.</summary>
 	<summary lang="tr">Çalışan masraflarını gönderin, onaylayın ve geri ödeyin: fişler, kilometre ve harcırah Nextcloud'unuzda</summary>
 	<summary lang="ru">Подача, согласование и возмещение расходов сотрудников: чеки, километраж и суточные в вашем Nextcloud</summary>
 	<summary lang="zh-hans">提交、审批并报销员工费用：收据、里程和补贴都在您的 Nextcloud 中</summary>
@@ -328,30 +328,31 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjoner og idéer
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# Zgłoś. Zatwierdź. Zwróć. Z rejestrem.
+# Składanie, zatwierdzanie i zwrot wydatków pracowników z pełną historią audytu
 
-ExpenseCheck obsługuje zwrot wydatków pracowników w Twoim self-hostowanym Nextcloud: rozliczenia z paragonami i zdjęciami, kilometrówka i diety przez katalog stawek zarządzany przez admina, konfigurowalne wieloetapowe łańcuchy zatwierdzania, kolejka rozliczeń finansowych z eksportem CSV/ODS oraz dopisywalny, łańcuchowany hashami dziennik audytu.
+Proszę prowadzić zwrot wydatków pracowników w Państwa samodzielnie hostowanej Nextcloud za pomocą ExpenseCheck: składać wnioski z paragonami i zdjęciami, kilometrówką i dietami za pośrednictwem katalogu stawek zarządzanego przez administratora, przestrzegać konfigurowalnych wieloetapowych łańcuchów zatwierdzania, rozliczać wnioski w kolejce finansowej z eksportem CSV/ODS oraz prowadzić dziennik audytu tylko dopisywalny, połączony łańcuchem hashy.
 
-**Darmowa aplikacja webowa** (AGPL-3.0-or-later). Oficjalny towarzysz Android jest licencjonowanym dodatkiem (miejsca).
+Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Oficjalną aplikację mobilną dla Androida proszę licencjonować oddzielnie jako dodatek (miejsca).
 
-## Dlaczego zespoły go instalują
+## Dlaczego zespoły instalują tę aplikację
 
-- **Rozliczenie w mniej niż minutę**: pozycje paragonowe, kilometrówka, diety i ryczałt; skrzynka paragonów do najpierw-złap
-- **Łańcuchy zatwierdzania, które definiuje Twoja organizacja**: 1..N etapów per grupa, wskazana osoba lub przełożony; routing wg kwoty lub kategorii
-- **Kolejka finansów, która się zgadza**: rozliczenia zbiorcze z referencjami płatności; eksport CSV/ODS odporny na injekcję formuł
-- **Księgi, których nie da się po cichu przepisać**: rozliczone wnioski niezmienne, zamknięcie okresu, każda decyzja w łańcuchowanym dzienniku
-- **Neutralny wobec jurysdykcji**: każda stawka, kategoria, tryb podatkowy i reguła zatwierdzania konfigurowana przez admina; bez logiki ustawowej w pakiecie
+- **Wnioski w mniej niż minutę**: pozycje za paragony, kilometrówkę, diety i ryczałty; skrzynka paragonów do rejestrowania w pierwszej kolejności
+- **Łańcuchy zatwierdzania definiowane przez Państwa organizację**: od 1 do N etapów według grupy, wskazanego użytkownika lub przełożonego; kierowanie według kwoty/kategorii
+- **Kolejka finansowa, która się uzgadnia**: rozliczenia zbiorcze z referencjami płatności; eksport CSV/ODS odporny na wstrzyknięcia formuł
+- **Księgi, których nie da się po cichu przepisać**: rozliczone wnioski niezmienne, zamknięcie okresu, każda decyzja w dzienniku połączonym łańcuchem hashy
+- **Neutralność jurysdykcyjna**: każda stawka, kategoria, tryb podatkowy i reguła zatwierdzania jest konfigurowana przez administratora; brak dostarczonej logiki ustawowej
+- **Integracja z pakietem aplikacji**: opcjonalne powiązania z podróżami służbowymi w ArbeitszeitCheck, gdy aplikacja powiązana jest zainstalowana
 
-## Jasne granice
+## Jasne ograniczenia
 
 - Eksport jest granicą: ExpenseCheck nigdy nie wykonuje płatności.
-- Brak skanowania paragonów OCR/AI; brak feedów bankowych i kartowych.
-- Wpisy audytu są tylko dopisywane.
+- Brak skanowania paragonów OCR/AI; brak kanałów bankowych i kartowych.
+- Wpisy audytu są tylko dopisywane (append-only).
 - Zadeklarowane bazy danych: MySQL i PostgreSQL.
 
-## Feedback mile widziany
+## Zapraszamy do przesyłania opinii
 
-Ulepszamy tę aplikację dzięki realnemu użyciu. Zgłoszenia błędów, tarcia i pomysły pomagają. Otwórz GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) lub napisz na info@software-by-design.de. Wasza opinia bezpośrednio kształtuje to, co budujemy dalej.
+Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgłoszenia błędów, niedogodności i pomysły. Proszę otworzyć GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) lub napisać na adres info@software-by-design.de. Państwa opinie bezpośrednio kształtują to, co zbudujemy dalej.
 
 ## Wymagania
 
