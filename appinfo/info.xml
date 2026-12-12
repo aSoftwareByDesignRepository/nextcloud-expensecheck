@@ -15,7 +15,7 @@
 	<summary lang="pt">Submetam, aprovem e reembolsem despesas de colaboradores no vosso Nextcloud com recibos, quilometragem e diárias.</summary>
 	<summary lang="pt-br">Envie, aprove e reembolse despesas de funcionários: recibos, quilometragem e diárias no seu Nextcloud</summary>
 	<summary lang="da">Indsend, godkend og refunder medarbejderudgifter: kvitteringer, kilometertilskud og dagpenge i din Nextcloud</summary>
-	<summary lang="sv">Registrera, godkänn och ersätt anställdas utlägg: kvitton, milersättning och traktamenten i din Nextcloud</summary>
+	<summary lang="sv">Skicka in, godkänn och ersätt medarbetares utlägg i er Nextcloud med kvitton, körersättning och traktamente.</summary>
 	<summary lang="nb">Send inn, godkjenn og refunder ansattes utlegg: kvitteringer, kjøregodtgjørelse og diett i din Nextcloud</summary>
 	<summary lang="pl">Proszę składać, zatwierdzać i zwracać wydatki pracowników w Państwa Nextcloud z paragonami, kilometrówką i dietami.</summary>
 	<summary lang="tr">Çalışan masraflarını gönderin, onaylayın ve geri ödeyin: fişler, kilometre ve harcırah Nextcloud'unuzda</summary>
@@ -269,30 +269,31 @@ Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# Registrera. Godkänn. Ersätt. Med spår.
+# Skicka in, godkänn och ersätt medarbetares utlägg med ett fullständigt granskningsspår
 
-ExpenseCheck kör anställdas utläggsersättning inne i din egenhostade Nextcloud: kvittouts lägg med foton, milersättning och traktamenten via en adminskött taxekatalog, konfigurerbara flerstegsgodkännandekedjor, en ekonomiavvecklingskö med CSV/ODS-export och en hash-kedjad granskningsjournal som bara kan tillföras.
+Hantera medarbetares utlägg inne i er egenhostade Nextcloud med ExpenseCheck: skicka in kvittoutlägg med foton, körersättning och traktamente via en av administratören hanterad tariffkatalog, följ konfigurerbara godkännandekedjor i flera steg, avräkna utlägg i en finanskö med CSV/ODS-export och behåll en append-only, hashkedjad granskningsjournal.
 
-**Gratis webbapp** (AGPL-3.0-or-later). Den officiella Android-kompanjonen är ett licensierat tillägg (platser).
+Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). Licensiera den officiella kompletterande Android-appen separat som ett tillägg (platser).
 
-## Därför installerar teamen den
+## Därför installerar team den
 
-- **Utlägg på under en minut**: kvitto-, mil-, traktaments- och fastrader; kvittoinkorg för fånga-först-arkivering
-- **Godkännandekedjor som din organisation definierar**: 1..N steg per grupp, namngiven person eller chef; routing efter belopp eller kategori
-- **En ekonomikö som stämmer**: batchavveckling med betalningsreferenser; CSV/ODS-export säker mot formelinjektion
-- **Böcker som inte skrivs om i tysthet**: avvecklade utlägg oföränderliga, periodstängning, varje beslut i en kedjad journal
-- **Jurisdiktionsneutral**: varje taxa, kategori, skatteläge och godkännanderegel konfigureras av admin; ingen laglogik levereras
+- **Utlägg på under en minut**: kvitto-, körersättning-, traktamentes- och klumposter; kvittinkorg för registreringsförst-inlämning
+- **Godkännandekedjor som er organisation definierar**: 1..N steg per grupp, namngiven användare eller närmaste chef; dirigering efter belopp/kategori
+- **En finanskö som stämmer av**: batchavräkning med betalningsreferenser; CSV/ODS-export som är säker mot formelinjektion
+- **Böcker som inte kan skrivas om tyst**: avräknade utlägg är oföränderliga, periodsavslut, varje beslut i en hashkedjad journal
+- **Oberoende av jurisdiktion**: varje taxa, kategori, skattemod och godkännanderegel konfigureras av administratören; ingen laglogik levereras
+- **Inbyggd i sviten**: valfria länkar till ArbeitszeitCheck-affärsresor när syskonappen är installerad
 
 ## Tydliga gränser
 
-- Export är gränsen: ExpenseCheck utför aldrig betalningar.
-- Ingen OCR-/AI-kvittoskanning; inga bank- eller kortflöden.
-- Granskningsposter kan bara tillföras.
+- Exporten är gränsen: ExpenseCheck utför aldrig betalningar.
+- Ingen OCR/AI-kvittoskanning; inga bank- eller kortflöden.
+- Granskningsposter kan endast läggas till.
 - Deklarerade databaser: MySQL och PostgreSQL.
 
-## Feedback välkomnas
+## Feedback är välkommen
 
-Vi förbättrar den här appen med verklig användning. Felrapporter, friktioner och idéer hjälper. Öppna en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
+Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnheter och idéer hjälper. Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
 
 ## Krav
 
