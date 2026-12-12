@@ -414,6 +414,68 @@ ExpenseCheck ведёт возмещение расходов сотрудник
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL или PostgreSQL
 	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# 提交。審批。償付。全程留痕。
+
+ExpenseCheck 在您自託管的 Nextcloud 內運行員工費用報銷：帶照片的票據報銷、按管理員管理的費率目錄計算里程與每日津貼、可設定的多級審批鏈、帶 CSV/ODS 匯出的財務結算佇列，以及僅附加的雜湊鏈式稽核日誌。
+
+**免費網頁應用**（AGPL-3.0-or-later）。官方 Android companion 是付費席位外掛。
+
+## 團隊為什麼安裝它
+
+- **一分鐘內提交報銷**：票據、里程、每日津貼和定額行；先拍後理的票據收件匣
+- **貴組織自己定義的審批鏈**：按組、指定人員或直屬經理的 1..N 級；按金額/類別路由
+- **能核對的財務佇列**：帶付款參考的批次結算；防公式注入的 CSV/ODS 匯出
+- **無法被悄悄改寫的帳**：已結算報銷不可變，期末封存，每個決定進入雜湊鏈式日誌
+- **不限轄區**：每個費率、類別、稅務模式和審批規則都由管理員設定；不附帶任何法定邏輯
+- **套件原生**：裝了同系應用時可選掛接 ArbeitszeitCheck 的出差記錄
+
+## 明確邊界
+
+- 匯出就是邊界：ExpenseCheck 從不執行付款。
+- 沒有 OCR/AI 票據識別；沒有銀行或卡組織對接。
+- 稽核條目僅附加。
+- 聲明的資料庫：MySQL 和 PostgreSQL。
+
+## 歡迎回饋
+
+我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+
+## 環境需求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# 提交。审批。偿付。全程留痕。
+
+ExpenseCheck 在您自托管的 Nextcloud 内运行员工费用报销：带照片的票据报销、按管理员管理的费率目录计算里程与每日津贴、可配置的多级审批链、带 CSV/ODS 导出的财务结算队列，以及仅追加的哈希链式审计日志。
+
+**免费网页应用**（AGPL-3.0-or-later）。官方 Android companion 是付费席位插件。
+
+## 团队为什么安装它
+
+- **一分钟内提交报销**：票据、里程、每日津贴和定额行；先拍后理的票据收件箱
+- **贵组织自己定义的审批链**：按组、指定人员或直属经理的 1..N 级；按金额/类别路由
+- **能核对的财务队列**：带付款参考的批量结算；防公式注入的 CSV/ODS 导出
+- **无法被悄悄改写的账**：已结算报销不可变，期末封存，每个决定进入哈希链式日志
+- **不限辖区**：每个费率、类别、税务模式和审批规则都由管理员配置；不附带任何法定逻辑
+- **套件原生**：装了同系应用时可选挂接 ArbeitszeitCheck 的出差记录
+
+## 明确边界
+
+- 导出就是边界：ExpenseCheck 从不执行付款。
+- 没有 OCR/AI 票据识别；没有银行或卡组织对接。
+- 审计条目仅追加。
+- 声明的数据库：MySQL 和 PostgreSQL。
+
+## 欢迎反馈
+
+我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-expensecheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+
+## 环境要求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
+	]]></description>
 	<version>1.0.4</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
