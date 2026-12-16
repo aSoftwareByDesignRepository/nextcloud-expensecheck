@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="exp-page-stack">
 <section class="exp-card exp-section" aria-labelledby="exp-xfer-export-h" id="exp-transfer-export-card">
 	<header class="exp-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="exp-transfer-import-status" class="exp-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="exp-transfer-report" class="exp-dialog exp-transfer-report" aria-labelledby="exp-transfer-report-h">
 	<div class="exp-dialog__body">
