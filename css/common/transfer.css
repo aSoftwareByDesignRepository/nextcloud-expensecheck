@@ -23,6 +23,13 @@
 .exp-form-row legend { display: block; font-weight: 600; margin-bottom: var(--exp-space-1, 4px); }
 .exp-form-row input[type="password"],
 .exp-form-row input[type="text"] {
+	/* Fill the form column + keep the 44px touch target — NC core pins
+	   text inputs to 130px and ~32px otherwise (cramped_form_controls).
+	   Promoted from ticketcheck agent-access.css (FM-29 triage). */
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 44px;
 	padding: 8px 12px;
 	border: 1px solid var(--exp-form-border, var(--color-border-maxcontrast, #767676));
 	border-radius: var(--exp-radius-md, 8px);

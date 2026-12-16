@@ -308,3 +308,45 @@ button.exp-stat-tile:hover, button.exp-stat-tile:focus-visible {
 	.exp-table--cards td[colspan] { display: block; text-align: center; }
 	.exp-table--cards td[colspan]::before { content: none; }
 }
+
+/* ── UX-02 row-action kebab (sync: app prefixes exp = kzc …) ── */
+/* Discovery without permanent chrome: hidden on pointer:fine until the
+   row is hovered or focused-within; always visible on touch (hover:none)
+   and forced-colors. Esc/click-outside handled by CheckViewComponents.kebabMenu. */
+.exp-kebab__host { position: relative; display: inline-flex; }
+.exp-kebab {
+	width: 44px; height: 44px; min-width: 44px;
+	display: inline-flex; align-items: center; justify-content: center;
+	font-size: var(--exp-fs-lg, 1.125rem); line-height: 1;
+	color: var(--exp-muted, var(--color-text-maxcontrast));
+	background: transparent; border: 0; border-radius: var(--exp-radius-md, 8px);
+	cursor: pointer; padding: 0;
+	opacity: 0;
+	transition: opacity .12s ease;
+}
+.exp-kebab:focus-visible { opacity: 1; outline: 2px solid var(--exp-primary, var(--color-primary-element)); outline-offset: -2px; }
+.exp-kebab[aria-expanded="true"] { opacity: 1; background: var(--color-background-hover); }
+@media (hover: none) { .exp-kebab { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .exp-kebab { transition: none; } }
+.exp-kebab-menu {
+	position: absolute; inset-inline-end: 0; top: 100%; z-index: 30;
+	min-width: 160px;
+	display: flex; flex-direction: column; gap: 2px;
+	padding: var(--exp-space-1, 4px);
+	background: var(--exp-card, var(--color-main-background));
+	border: 1px solid var(--exp-border, var(--color-border));
+	border-radius: var(--exp-radius-md, 8px);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+}
+.exp-kebab-menu__item {
+	display: block; width: 100%; min-height: 40px; text-align: start;
+	padding: var(--exp-space-2, 8px) var(--exp-space-3, 12px);
+	font: inherit; color: inherit; background: transparent; border: 0;
+	border-radius: var(--exp-radius-sm, 6px); cursor: pointer;
+}
+.exp-kebab-menu__item:hover, .exp-kebab-menu__item:focus-visible { background: var(--color-background-hover); outline: none; }
+.exp-kebab-menu__item--danger { color: var(--exp-danger, var(--color-error)); }
+@media (forced-colors: active) {
+	.exp-kebab { opacity: 1; }
+	.exp-kebab-menu { border: 1px solid ButtonText; box-shadow: none; }
+}
