@@ -5,6 +5,74 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.5 - 2026-12-16
+
+### Fixed
+
+- resync self-contained dropzone focus ring
+- complete and fix Chinese (zh_CN/zh_TW) translations
+- allow occ app:remove in UninstallRepairFlow (pack sync)
+- normalize support-us catalogs
+- sync license companion-device Polish copy
+- drop stale *TableCatalog import in UpgradeBackupIntegrityTest
+- drop dead mobilitycheck-settings fallback branch
+- keep 'Check Partner' brand literal in all locales
+- close seat-gate door gap + agent-auth envelope test seams
+- widen agent_tokens.scopes 500→2000, mint 422 on overflow
+- neutral pan-Spanish + usted register in es catalog
+- pack sync — audit entity default swallow + fail-closed resolve
+
+### Added
+
+- fill store descriptions + summaries to 15 locales
+- FM-02 attention teacher-dismiss endpoint + S3 banner adoption
+- deployed-tree gate + license-page resync
+- meter read calls at 600/min with atomic read budget
+- preserve webhook integration and contract updates
+- agent-auth pack integration + E2E auth fixes
+
+### Changed
+
+- resync app-feedback, config-transfer and support-us consumer copies
+- refresh localized app metadata
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- rewrite FR app-store texts (summary/description)
+- rewrite DE+EN app-store texts (summary/description)
+- resync config-transfer dropzone
+- register harmonization — cohort-aligned address forms, key-order sync
+- re-sync support-us german mirror
+- license-page de polish + mirror regen
+- re-sync pack drift (config-transfer/license-page/support-us)
+- re-sync agent-auth pack (drift repair)
+- Backup before hard drive replacement - 2026-12-02
+- re-sync shared agent-auth pack (webhook create/test rate-limit, pack updates)
+- resync agent-auth pack — OC_UNIT_STUB seam guard
+- release OC::$server stub in tearDown
+- l10n: heal es corruption, de dup msgid, tr nplurals, key order
+- resync shared packs (support-us, license-page, config-transfer, check-shell)
+- resync shared packs + l10n regeneration
+- l10n: propagate agent-auth strings to all locales
+- l10n: agent-auth pack strings (en source + de formal set)
+- sync agent-auth pack: farm donor heals + controller test coverage
+- agent-auth(css): re-hide closed dialogs — NC shim renders them inline
+- agent-auth: token holders keep section visible; index gate uses app access
+- agent-auth: disable no longer wipes tokens; audit failures non-masking
+- l10n(agent): fill AI-access translations across shipped locales
+
 ## 1.0.4 - 2026-11-24
 
 ### Changed
