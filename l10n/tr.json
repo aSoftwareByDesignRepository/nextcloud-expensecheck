@@ -909,5 +909,6 @@
 		"Your settlement export finished building. Open ExpenseCheck to download it.": "Ödeme dışa aktarımınız hazır. İndirmek için ExpenseCheck’i açın.",
 		"{n} pending": "{n} bekliyor",
 		"… and %n more": "… ve %n tane daha"
-	}
+	},
+	"pluralForm": "nplurals=1; plural=0;"
 }

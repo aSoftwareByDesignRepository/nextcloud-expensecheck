@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\ExpenseCheck\Tests\Unit\Service;
 
 use OCA\ExpenseCheck\Exception\UpgradeBackupException;
-use OCA\ExpenseCheck\Migration\ExpenseCheckTableCatalog;
 use OCA\ExpenseCheck\Service\UpgradeBackupCatalog;
 use OCA\ExpenseCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
