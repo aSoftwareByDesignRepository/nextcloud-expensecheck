@@ -189,10 +189,10 @@ class ClaimLifecycleService
 		}
 		foreach ($lineRows as $l) {
 			if ($l->getRateMinor() === null && in_array($l->getLineType(), ['mileage', 'per_diem', 'flat'], true)) {
-				throw new DomainException('RATE_MISSING', 'Line ' . $l->getId() . ' has no resolved rate.', 422);
+				throw new DomainException('RATE_MISSING', 'A line has no resolved rate.', 422);
 			}
 			if ($l->getCategoryId() === 0) {
-				throw new DomainException('CLAIM_EMPTY', 'Line ' . $l->getId() . ' has no category.', 422);
+				throw new DomainException('CLAIM_EMPTY', 'A line has no category.', 422);
 			}
 		}
 		// Edge 41: drafts accepted late-sync lenient are re-validated here —
@@ -396,7 +396,7 @@ class ClaimLifecycleService
 	private function assertStatus(Claim $claim, array $allowed, string $code): void
 	{
 		if (!in_array($claim->getStatus(), $allowed, true)) {
-			throw new DomainException($code, 'Claim is ' . $claim->getStatus() . '.', 409);
+			throw new DomainException($code, 'The claim is not in a state that allows this action.', 409);
 		}
 	}
 }

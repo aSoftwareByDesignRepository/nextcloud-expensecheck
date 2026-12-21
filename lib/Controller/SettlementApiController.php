@@ -44,11 +44,24 @@ class SettlementApiController extends AApiController
 		}
 	}
 
+	/**
+	 * Read/export surfaces (queue, batches, export): finance OR auditor.
+	 * §3.2 grants the auditor export + org-wide read; mutations below stay
+	 * finance-only, so an auditor can never settle or close a period.
+	 */
+	private function assertReadRole(): void
+	{
+		$uid = $this->uid();
+		if (!$this->access->isFinance($uid) && !$this->access->isAuditor($uid)) {
+			throw new ClaimNotFoundException(); // uniform 404 — no role oracle
+		}
+	}
+
 	#[NoCSRFRequired]
 	#[NoAdminRequired]
 	public function queue(): JSONResponse
 	{
-		$this->assertFinance();
+		$this->assertReadRole();
 		return new JSONResponse([
 			'ok' => true,
 			'claims' => array_map(fn ($c) => $this->serializer->summaryFor($c, $this->uid()), $this->settlement->settleable()),
@@ -74,7 +87,7 @@ class SettlementApiController extends AApiController
 	#[NoAdminRequired]
 	public function listBatches(): JSONResponse
 	{
-		$this->assertFinance();
+		$this->assertReadRole();
 		return new JSONResponse([
 			'ok' => true,
 			'batches' => array_map([$this, 'batchDto'], $this->batches->findAll()),
@@ -85,7 +98,7 @@ class SettlementApiController extends AApiController
 	#[NoAdminRequired]
 	public function showBatch(): JSONResponse
 	{
-		$this->assertFinance();
+		$this->assertReadRole();
 		$batch = $this->batches->findById($this->routeId());
 		if ($batch === null) {
 			throw new DomainException('BATCH_NOT_FOUND', 'Batch not found.', 404);
@@ -106,7 +119,7 @@ class SettlementApiController extends AApiController
 	#[NoAdminRequired]
 	public function exportBatch()
 	{
-		$this->assertFinance();
+		$this->assertReadRole();
 		$batch = $this->batches->findById($this->routeId());
 		if ($batch === null) {
 			throw new DomainException('BATCH_NOT_FOUND', 'Batch not found.', 404);
@@ -135,7 +148,7 @@ class SettlementApiController extends AApiController
 	#[NoAdminRequired]
 	public function exportStatus(): JSONResponse
 	{
-		$this->assertFinance();
+		$this->assertReadRole();
 		return new JSONResponse(['ok' => true] + $this->exports->poll($this->request->getParam('requestId', '')));
 	}
 
@@ -144,7 +157,7 @@ class SettlementApiController extends AApiController
 	#[NoAdminRequired]
 	public function exportDownload()
 	{
-		$this->assertFinance();
+		$this->assertReadRole();
 		$result = $this->exports->download(
 			(string)$this->request->getParam('requestId', ''),
 			(string)$this->request->getParam('token', ''),

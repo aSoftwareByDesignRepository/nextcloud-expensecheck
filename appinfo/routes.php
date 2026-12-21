@@ -15,6 +15,7 @@ return [
 		['name' => 'page#receiptsInbox', 'url' => '/receipts', 'verb' => 'GET'],
 		['name' => 'page#allClaims', 'url' => '/all', 'verb' => 'GET'],
 		['name' => 'page#settlements', 'url' => '/settlements', 'verb' => 'GET'],
+		['name' => 'page#periods', 'url' => '/periods', 'verb' => 'GET'],
 		['name' => 'page#settlementDetail', 'url' => '/settlements/{batchId}', 'verb' => 'GET',
 			'requirements' => ['batchId' => '\d+']],
 		['name' => 'page#reports', 'url' => '/reports', 'verb' => 'GET'],

@@ -10,6 +10,7 @@ use OCA\ExpenseCheck\Exception\ClaimNotFoundException;
 use OCA\ExpenseCheck\Service\AccessControlService;
 use OCA\ExpenseCheck\Service\ClaimLifecycleService;
 use OCA\ExpenseCheck\Service\LicenseService;
+use OCA\ExpenseCheck\Service\LocaleFormatService;
 use OCA\ExpenseCheck\Support\AssetRegistrar;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -39,6 +40,7 @@ class PageController extends Controller
 		'receipts' => ['template' => 'receipts', 'icon' => 'upload', 'title' => 'Receipts', 'help' => 'Captured receipts not yet filed to a claim line.'],
 		'all' => ['template' => 'all-claims', 'icon' => 'list', 'title' => 'All claims', 'help' => 'All claims visible to your role.'],
 		'settlements' => ['template' => 'settlements', 'icon' => 'check-circle', 'title' => 'Settlements', 'help' => 'Finance settlement queue and payout batches.'],
+		'periods' => ['template' => 'periods', 'icon' => 'calendar', 'title' => 'Periods', 'help' => 'Accounting periods — closing one locks the settled claims inside it.'],
 		'settlement-detail' => ['template' => 'settlement-detail', 'icon' => 'file-check', 'title' => 'Batch detail', 'help' => 'Settlement batch detail and export.'],
 		'reports' => ['template' => 'reports', 'icon' => 'activity', 'title' => 'Reports', 'help' => 'Claim totals by period, category, and cost center.'],
 		'categories' => ['template' => 'admin-categories', 'icon' => 'grid', 'title' => 'Categories', 'help' => 'Expense categories and their rules.'],
@@ -67,6 +69,7 @@ class PageController extends Controller
 		private readonly LicenseService $licenseService,
 		private readonly IUserManager $userManager,
 		private readonly \OCA\ExpenseCheck\Db\SettlementBatchMapper $batches,
+		private readonly LocaleFormatService $localeFormat,
 		private readonly ?\OCA\ExpenseCheck\Agent\AgentSettingsPayload $agentSettings = null,
 	) {
 		parent::__construct($appName, $request);
@@ -125,7 +128,7 @@ class PageController extends Controller
 			'navGroups' => $this->navGroups($uid, $pageId),
 			'settingsNav' => $this->settingsNav($pageId, (string)($params['settingsSection'] ?? '')),
 			'footerPartial' => __DIR__ . '/../../templates/parts/feedback-nav-footer.php',
-			'clientHints' => ['locale' => 'en-US', 'htmlLang' => 'en-US', 'timezone' => 'UTC'],
+			'clientHints' => $this->localeFormat->clientHints(),
 			'brandTitle' => 'ExpenseCheck',
 			'brandIcon' => 'file-text',
 			'isAdmin' => $this->access->isAppAdmin($uid),
@@ -145,6 +148,7 @@ class PageController extends Controller
 			'inbox' => $u->linkToRoute('expensecheck.page.inbox'),
 			'receipts' => $u->linkToRoute('expensecheck.page.receiptsInbox'),
 			'settlements' => $u->linkToRoute('expensecheck.page.settlements'),
+			'periods' => $u->linkToRoute('expensecheck.page.periods'),
 			'reports' => $u->linkToRoute('expensecheck.page.reports'),
 			'settings' => $u->linkToRoute('expensecheck.page.settings'),
 			'license' => $u->linkToRoute('expensecheck.page.license'),
@@ -177,11 +181,20 @@ class PageController extends Controller
 			$groups[] = ['label' => $this->l10n->t('Approve'), 'items' => [$item]];
 		}
 		if ($this->access->isFinance($uid) || $this->access->isAuditor($uid) || $this->access->isAppAdmin($uid)) {
-			$groups[] = ['label' => $this->l10n->t('Finance'), 'items' => [
+			$financeItems = [
 				['id' => 'all', 'label' => $this->l10n->t('All claims'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.allClaims'), 'icon' => 'list', 'active' => $active === 'all'],
-				['id' => 'settlements', 'label' => $this->l10n->t('Settlements'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.settlements'), 'icon' => 'check-circle', 'active' => $active === 'settlements' || $active === 'settlement-detail'],
-				['id' => 'reports', 'label' => $this->l10n->t('Reports'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.reports'), 'icon' => 'activity', 'active' => $active === 'reports'],
-			]];
+			];
+			// Settlement read/export is finance + auditor; closing and settling
+			// are finance-only, so the Settlements entry follows the read role
+			// and Periods stays finance.
+			if ($this->access->isFinance($uid) || $this->access->isAuditor($uid)) {
+				$financeItems[] = ['id' => 'settlements', 'label' => $this->l10n->t('Settlements'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.settlements'), 'icon' => 'check-circle', 'active' => $active === 'settlements' || $active === 'settlement-detail'];
+			}
+			if ($this->access->isFinance($uid)) {
+				$financeItems[] = ['id' => 'periods', 'label' => $this->l10n->t('Periods'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.periods'), 'icon' => 'calendar', 'active' => $active === 'periods'];
+			}
+			$financeItems[] = ['id' => 'reports', 'label' => $this->l10n->t('Reports'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.reports'), 'icon' => 'activity', 'active' => $active === 'reports'];
+			$groups[] = ['label' => $this->l10n->t('Finance'), 'items' => $financeItems];
 		}
 		$groups[] = ['label' => $this->l10n->t('Mobile'), 'items' => [
 			['id' => 'get-the-app', 'label' => $this->l10n->t('Get the App'), 'href' => $this->urlGenerator->linkToRoute('expensecheck.page.getTheApp'), 'icon' => 'download', 'active' => $active === 'get-the-app'],
@@ -427,16 +440,27 @@ class PageController extends Controller
 	#[NoAdminRequired] #[NoCSRFRequired]
 	public function settlements(): TemplateResponse|NotFoundResponse
 	{
-		if (!$this->access->isFinance($this->access->currentUserId())) {
+		$uid = $this->access->currentUserId();
+		if (!$this->access->isFinance($uid) && !$this->access->isAuditor($uid)) {
 			return new NotFoundResponse();
 		}
 		return $this->render('settlements');
 	}
 
 	#[NoAdminRequired] #[NoCSRFRequired]
+	public function periods(): TemplateResponse|NotFoundResponse
+	{
+		if (!$this->access->isFinance($this->access->currentUserId())) {
+			return new NotFoundResponse();
+		}
+		return $this->render('periods');
+	}
+
+	#[NoAdminRequired] #[NoCSRFRequired]
 	public function settlementDetail(int $batchId): TemplateResponse|NotFoundResponse
 	{
-		if (!$this->access->isFinance($this->access->currentUserId())
+		$uid = $this->access->currentUserId();
+		if ((!$this->access->isFinance($uid) && !$this->access->isAuditor($uid))
 			|| $this->batches->findById($batchId) === null) {
 			return new NotFoundResponse();
 		}

@@ -49,7 +49,7 @@ $statusLabels = [
 			<button type="button" class="button exp-attention__teacher-dismiss" data-attention-teacher-dismiss aria-label="<?php p($l->t('Dismiss')); ?>"><?php p($l->t('Dismiss')); ?></button>
 		</p>
 		<?php endif; ?>
-		<ul class="exp-attention__list" role="status">
+		<ul class="exp-attention__list" role="list">
 			<?php foreach ($expAttentionItems as $expAtt): ?>
 				<?php
 				$expAttCount = max(0, (int)($expAtt['count'] ?? 0));
@@ -59,7 +59,7 @@ $statusLabels = [
 				?>
 				<li class="exp-attention__item">
 					<a class="exp-attention__link" href="<?php p($expAttUrl); ?>">
-						<span class="exp-attention__count" aria-hidden="true"><?php p((string)$expAttCount); ?></span>
+						<span class="exp-attention__count"><?php p((string)$expAttCount); ?></span>
 						<span class="exp-attention__label"><?php p($expAttLabel); ?></span>
 					</a>
 				</li>

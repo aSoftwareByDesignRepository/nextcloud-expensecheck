@@ -6,20 +6,10 @@
  * single-option auto-pick, last-line protection, full create→submit.
  */
 import { test, expect } from '@playwright/test'
-import { execFileSync } from 'node:child_process'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { login, primaryCreds } from './helpers/auth.js'
+import { sql } from './helpers/db.js'
 
 const APP = '/index.php/apps/expensecheck'
-const NC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
-
-function sql(query) {
-	return execFileSync('docker', [
-		'compose', 'exec', '-T', 'mariadb',
-		'mariadb', '-unextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-e', query,
-	], { cwd: NC_DIR, encoding: 'utf8' })
-}
 
 test.describe.configure({ mode: 'serial' })
 
@@ -75,9 +65,15 @@ test.describe('create-claim journey', () => {
 		// Receipt fields are correctly disabled for mileage.
 		await expect(page.locator('[name="lines[0][amount]"]')).toBeDisabled()
 		await expect(page.locator('[name="lines[0][qty]"]')).not.toBeDisabled()
+		// Progressive disclosure: the amount field is hidden for a rated
+		// line, quantity is not (and vice versa for a receipt).
+		await expect(page.locator('[name="lines[0][amount]"]')).toBeHidden()
+		await expect(page.locator('[name="lines[0][qty]"]')).toBeVisible()
 
 		// FX inputs carry accessible names, not placeholder-only labels.
 		await typeSel.selectOption('receipt')
+		await expect(page.locator('[name="lines[0][qty]"]')).toBeHidden()
+		await expect(page.locator('[name="lines[0][amount]"]')).toBeVisible()
 		const fxAmt = page.locator('[name="lines[0][foreign_amount]"]')
 		await fxAmt.fill('50')
 		const fxCur = page.locator('[name="lines[0][foreign_currency]"]')
@@ -173,6 +169,24 @@ test.describe('create-claim journey', () => {
 		const submit = page.locator('#exp-detail-actions button:has-text("Submit")')
 		await expect(submit).toBeVisible()
 		await expect(page.locator('#exp-detail-body')).not.toContainText('Version')
+
+		// Attach a receipt to the draft through the real claim attachment
+		// endpoint: the row must appear (refresh after upload) and offer a
+		// download link (evidence is readable by approvers).
+		const receiptPng = Buffer.from(
+			'iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAIAAAAt/+nTAAAATklEQVR4nO3PUQkAIBTAwFfMSmYyqiH8OITBAtxm7fN1wwUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjx2Ac/nWJfbk2nvAAAAAElFTkSuQmCC',
+			'base64',
+		)
+		await page.locator('.exp-attach select').selectOption({ index: 1 })
+		await page.locator('.exp-attach input[type=file]').setInputFiles({
+			name: 'ticket.png', mimeType: 'image/png', buffer: receiptPng,
+		})
+		const attRow = page.locator('#exp-sec-attachments tbody tr').first()
+		await expect(attRow).toContainText('ticket.png', { timeout: 20_000 })
+		await expect(attRow.getByRole('link', { name: 'Download' })).toHaveAttribute('href', /attachments\/\d+/)
+		// The line row shows its real date, never the em-dash placeholder.
+		await expect(page.locator('#exp-detail-lines tbody tr').first()).toContainText('2026')
+
 		await submit.click()
 		await expect(page.locator('#exp-detail-body')).toContainText(/submitted|pending/i, { timeout: 15_000 })
 	})

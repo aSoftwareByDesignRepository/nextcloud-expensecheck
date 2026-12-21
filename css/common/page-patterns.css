@@ -42,7 +42,7 @@
    it to the viewport top-left (native_dialog_margin_reset_uncentered).
    :not(:modal) keeps the reset for flow children only — a closed dialog
    is display:none anyway. */
-#app-content.exp-app .exp-page-stack > *:not(:modal) {
+#content.app-expensecheck #app-content.exp-app .exp-page-stack > *:not(:modal) {
 	margin: 0;
 }
 

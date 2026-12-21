@@ -423,7 +423,7 @@ class ClaimLineServiceTest extends TestCase {
 		} catch (DomainException $e) {
 			$this->assertSame('ALREADY_CLAIMED', $e->getErrorCode());
 			$this->assertSame(409, $e->getHttpStatus());
-			$this->assertStringContainsString('EXP-2026-0042', $e->getMessage());
+			$this->assertSame('EXP-2026-0042', $e->getFields()['claim_no'] ?? null);
 		}
 	}
 

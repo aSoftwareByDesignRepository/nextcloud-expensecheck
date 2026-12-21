@@ -113,6 +113,16 @@
       "dark": true
     },
     {
+      "id": "periods",
+      "path": "/periods",
+      "ready": "section[data-exp-view='periods']",
+      "listSel": "#exp-periods-list",
+      "states": [
+        "populated"
+      ],
+      "dark": true
+    },
+    {
       "id": "settlement-detail",
       "path": "/settlements/{batchId}",
       "ready": "section[data-exp-view='settlement-detail']",

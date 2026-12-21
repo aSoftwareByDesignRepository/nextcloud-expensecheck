@@ -39,12 +39,15 @@ class ApiExceptionMiddleware extends Middleware
 		}
 
 		if ($exception instanceof DomainException) {
+			$l = $this->l10nFactory->get('expensecheck');
 			$body = [
 				'ok' => false,
 				'success' => false,
 				'error' => $exception->getErrorCode(),
 				'error_code' => $exception->getErrorCode(),
-				'message' => $exception->getMessage(),
+				// Codes are the contract; the prose is a catalog msgid so it
+				// can be localized (unknown msgids pass through unchanged).
+				'message' => $l->t($exception->getMessage()),
 			];
 			if ($exception->getFields() !== null) {
 				$body['fields'] = $exception->getFields();
@@ -56,7 +59,7 @@ class ApiExceptionMiddleware extends Middleware
 			'app' => 'expensecheck',
 			'exception' => $exception,
 		]);
-		$message = $this->l10nFactory->get('expensecheck')->t('an_error_occurred');
+		$message = $this->l10nFactory->get('expensecheck')->t('An unexpected error occurred. Please try again.');
 		return new JSONResponse([
 			'ok' => false,
 			'success' => false,

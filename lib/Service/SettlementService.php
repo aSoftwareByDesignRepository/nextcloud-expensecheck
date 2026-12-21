@@ -75,7 +75,7 @@ class SettlementService
 			foreach ($claimIds as $cid) {
 				$claim = $this->claims->findByIdRaw($cid);
 				if ($claim === null || $claim->getStatus() !== ClaimLifecycleService::STATUS_APPROVED) {
-					throw new DomainException('CLAIM_NOT_SETTLEABLE', 'Claim ' . $cid . ' is not approved.', 409);
+					throw new DomainException('CLAIM_NOT_SETTLEABLE', 'This claim is not approved.', 409);
 				}
 				$row = new SettlementRow();
 				$row->setBatchId($batch->getId());
@@ -93,7 +93,7 @@ class SettlementService
 				$expected = $claim->getVersion();
 				$claim->setVersion($expected + 1);
 				if (!$this->claims->updateWithVersion($claim, $expected)) {
-					throw new DomainException('VERSION_CONFLICT', 'Claim ' . $claim->getClaimNo() . ' changed concurrently.', 409);
+					throw new DomainException('VERSION_CONFLICT', 'This claim changed concurrently.', 409);
 				}
 				$this->chain->append($cid, 'settled', $actorUid, ClaimLifecycleService::STATUS_APPROVED,
 					ClaimLifecycleService::STATUS_SETTLED, [

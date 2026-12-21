@@ -48,7 +48,7 @@ class PeriodService
 		}
 		$open = $this->lines->countOpenClaimsInRange($from, $to);
 		if ($open > 0 && !$carryOver) {
-			throw new DomainException('PERIOD_BLOCKED', 'This period is occupied by ' . $open . ' open claim' . ($open === 1 ? '' : 's') . '.', 409);
+			throw new DomainException('PERIOD_BLOCKED', 'This period still has open claims.', 409, ['open_claims' => (string)$open]);
 		}
 		$drafts = $this->lines->draftClaimIdsInRange($from, $to);
 

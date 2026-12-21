@@ -108,8 +108,8 @@
     {
      "file": "js/pages/app-views.js",
      "needles": [
-      "decision: 'changes_requested'",
-      "decision: 'rejected'",
+      "noteDialog(t('Request changes'), 'changes_requested'",
+      "noteDialog(t('Reject claim'), 'rejected'",
       "note.value"
      ]
     }

@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- Cost-center admin now manages the full tree: parent, budget, currency, active flag and edit round-trip (the API already supported them; the UI sent only code/name).
+- Approval-chain editor: create and edit chains with ordered group / person / line-manager steps, routing by minimum amount and category, and an explicit deactivate (history preserved).
+- Periods page for finance: close a period, list closed/open periods, reopen with an audited reason.
+- Receipts inbox can file a captured receipt into a claim line instead of being a download/delete dead end.
+- Claim detail attachments are downloadable (approvers can finally read the evidence), and receipts attach through the claim endpoint with a target line.
+- Standardkosten: a category's default amount prefills the line amount (never overwriting typed values) with an explanatory hint.
+
+### Fixed
+
+- Admin edit saved a duplicate instead of updating: the shared `body()` helper strips `id`, so category/rate/cost-center/chain edit read the id from the request again (`entityId()`).
+- New chains saved as active even when "Active" was unchecked (entity default now mirrors the DB default, so `setActive(0)` is persisted).
+- Claim line Date always rendered "—" (`service_date` vs the wire field `occurred_on`).
+- Receipts list showed "#id" and "Captured: —" (wrong DTO field names; attachment DTO now carries `created_at`).
+- Chain list "Approvers" column was empty (read a field the API never emits).
+- Approve confirmation rendered as a destructive red action; withdraw no longer looks destructive; reject/changes note fields are labelled and explained.
+- Shell `lang`/`locale`/timezone were hardcoded en-US/UTC; they now follow the account locale and timezone (`LocaleFormatService`).
+- Attention list broke list semantics (`role="status"` on a `<ul>`) and hid its counts from screen readers.
+- Transfer settings page stacked a card margin on top of the page-stack gap.
+
 ## 1.0.7 - 2026-12-20
 
 ### Fixed

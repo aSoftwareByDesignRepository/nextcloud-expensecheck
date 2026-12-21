@@ -359,6 +359,16 @@
 #app-content.exp-app .exp-alloc__pct { flex: 0 0 5.5rem; }
 #app-content.exp-app .exp-alloc__del { flex: 0 0 auto; }
 
+/* Phones: the cost-center select keeps a readable width on its own row
+   instead of collapsing to the dropdown arrow. */
+@media (max-width: 480px) {
+	#app-content.exp-app .exp-alloc__row { flex-wrap: wrap; }
+	#app-content.exp-app .exp-alloc__cc { flex: 1 1 100%; }
+}
+
+/* Result counts stay on one line next to narrow headings. */
+#app-content.exp-app .exp-list-head__count { white-space: nowrap; }
+
 /* ---------- Sibling-app pick rows (new-claim integrations) --- */
 #app-content.exp-app .exp-integrations {
 	display: flex;
@@ -922,3 +932,32 @@
 .exp-attention__link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
 .exp-attention__link:focus-visible { outline: 2px solid var(--color-primary-element, Highlight); outline-offset: 2px; }
 .exp-attention__count { font-weight: 700; }
+
+/* ---------- Approval-chain step editor (chains admin page) ---------- */
+.exp-chain-step {
+	border: 1px solid var(--exp-form-border, var(--color-border-maxcontrast));
+	border-radius: var(--exp-radius-md, 12px);
+	padding: var(--exp-space-3, 12px);
+	margin: 0 0 var(--exp-space-3, 12px);
+	display: flex;
+	flex-direction: column;
+	gap: var(--exp-space-2, 8px);
+}
+.exp-chain-step__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--exp-space-2, 8px);
+}
+.exp-chain-step__no { font-weight: 600; }
+.exp-chain-step__target .exp-field { margin: 0; }
+
+/* ---------- Receipt attach bar (claim detail) ---------- */
+.exp-attach {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--exp-space-2, 8px);
+	inline-size: 100%;
+}
+.exp-attach__line { flex: 1 1 16rem; min-inline-size: 0; }

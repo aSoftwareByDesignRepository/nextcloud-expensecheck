@@ -51,6 +51,9 @@ const LIST_ALLOW = [
 	'.exp-seat-search-results',
 	'.exp-nav-footer__menu',
 	'ul.exp-deadline-list',
+	// Attention rows are icon/count action links in a panel, not bulleted
+	// prose content (same intentional shape as the deadline list).
+	'ul.exp-attention__list',
 	'.exp-get-app__features',
 	'.exp-settings-nav',
 	'.exp-chip-list',

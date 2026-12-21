@@ -21,7 +21,7 @@ use OCP\AppFramework\Db\Entity;
 class Chain extends Entity
 {
 	protected string $name = '';
-	protected int $active = 0;
+	protected int $active = 1;
 	protected ?int $minTotalMinor = null;
 	protected ?int $categoryId = null;
 	protected int $sort = 0;

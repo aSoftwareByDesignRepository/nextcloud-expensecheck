@@ -387,6 +387,17 @@
 	padding: var(--exp-space-3) var(--exp-space-4);
 	border-bottom: 1px solid var(--exp-border);
 	vertical-align: middle;
+	/* Free-text cells (titles, names) wrap instead of pushing the money
+	   columns + row actions into a sideways scroll trap. */
+	overflow-wrap: anywhere;
+}
+/* Six-column money tables must still fit a laptop content column
+   (1280px viewport minus the 300px shell nav) without horizontal scroll. */
+@media (max-width: 1400px) {
+	#app-content.exp-app .exp-table th,
+	#app-content.exp-app .exp-table td {
+		padding: var(--exp-space-2) var(--exp-space-3);
+	}
 }
 
 #app-content.exp-app .exp-table tbody tr:last-child td { border-bottom: none; }
@@ -471,6 +482,20 @@
 #app-content.exp-app .exp-deadline-list__item > .exp-badge {
 	margin-inline-start: auto;
 	flex-shrink: 0;
+}
+
+/* Phones: a row that carries both a title and a claim number gets two lines
+   instead of truncating the title to a few characters ("Full …"). Rows
+   without meta (the action queue) keep their single compact line. */
+@media (max-width: 480px) {
+	#app-content.exp-app .exp-deadline-list__link:has(.exp-deadline-list__meta) {
+		flex-wrap: wrap;
+	}
+	#app-content.exp-app .exp-deadline-list__link:has(.exp-deadline-list__meta) .exp-deadline-list__title {
+		flex: 1 1 100%;
+		white-space: normal;
+		overflow: visible;
+	}
 }
 
 /* ── Contract hero (detail header) ─────────────────────────── */

@@ -57,6 +57,7 @@ class ExpenseWidget implements IWidget
 
 	public function load(): void
 	{
+		\OCP\Util::addTranslations(Application::APP_ID);
 		\OCP\Util::addScript(Application::APP_ID, 'dashboard-widget');
 	}
 }

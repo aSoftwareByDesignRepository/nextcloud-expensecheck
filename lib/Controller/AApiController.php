@@ -56,6 +56,17 @@ abstract class AApiController extends Controller
 		return mb_substr(trim((string)$v), 0, $maxLen);
 	}
 
+	/**
+	 * Entity id for edit saves. body() deliberately strips `id` so it cannot
+	 * be smuggled into domain writes, so the id is read from the request
+	 * itself (JSON body or form field).
+	 */
+	protected function entityId(): ?int
+	{
+		$id = $this->request->getParam('id');
+		return $id !== null && $id !== '' ? (int)$id : null;
+	}
+
 	protected function intParam(string $name, int $default = 0): int
 	{
 		$v = $this->request->getParam($name);

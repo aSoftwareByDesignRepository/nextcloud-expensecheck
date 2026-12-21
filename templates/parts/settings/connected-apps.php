@@ -20,7 +20,8 @@ foreach ($expConnRows as $expConnRow) {
 	<?php if (!$expAnyLive): ?>
 		<p><?php p($l->t('No other Check apps installed. When you add more, they show up here automatically.')); ?></p>
 	<?php endif; ?>
-	<table>
+	<div class="exp-table-wrap">
+	<table class="exp-table exp-table--cards">
 		<thead>
 			<tr>
 				<th scope="col"><?php p($l->t('App')); ?></th>
@@ -30,10 +31,11 @@ foreach ($expConnRows as $expConnRow) {
 		<tbody>
 		<?php foreach ($expConnRows as $expConnRow): ?>
 			<tr>
-				<td><?php p($expConnRow['name']); ?></td>
-				<td><?php p(class_exists((string)$expConnRow['class']) ? $l->t('Live') : $l->t('Not installed / integration not available')); ?></td>
+				<td data-cell="<?php p($l->t('App')); ?>"><?php p($expConnRow['name']); ?></td>
+				<td data-cell="<?php p($l->t('Status')); ?>"><?php p(class_exists((string)$expConnRow['class']) ? $l->t('Live') : $l->t('Not installed / integration not available')); ?></td>
 			</tr>
 		<?php endforeach; ?>
 		</tbody>
 	</table>
+	</div>
 </section>

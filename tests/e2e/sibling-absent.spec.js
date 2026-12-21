@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { login, primaryCreds } from './helpers/auth.js'
+import { sql } from './helpers/db.js'
 
 const APP = '/index.php/apps/expensecheck'
 const NC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
@@ -20,12 +21,6 @@ const SIBLINGS = ['arbeitszeitcheck', 'mobilitycheck', 'customercheck']
 function occ(args) {
 	return execFileSync('docker', ['compose', 'exec', '-T', 'nextcloud', 'php', 'occ', ...args],
 		{ cwd: NC_DIR, encoding: 'utf8' }).trim()
-}
-function sql(query) {
-	return execFileSync('docker', [
-		'compose', 'exec', '-T', 'mariadb',
-		'mariadb', '-unextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-e', query,
-	], { cwd: NC_DIR, encoding: 'utf8' })
 }
 function appEnabled(app) {
 	// app:list prints Enabled:/Disabled: sections — match only the enabled

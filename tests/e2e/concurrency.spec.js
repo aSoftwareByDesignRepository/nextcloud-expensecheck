@@ -8,19 +8,9 @@
  * server state afterwards, not either individual response.
  */
 import { test, expect } from '@playwright/test'
-import { execFileSync } from 'node:child_process'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { sql } from './helpers/db.js'
 
 const api = '/index.php/apps/expensecheck/api'
-const NC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
-
-function sql(query) {
-	return execFileSync('docker', [
-		'compose', 'exec', '-T', 'mariadb',
-		'mariadb', '-unextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-e', query,
-	], { cwd: NC_DIR, encoding: 'utf8' })
-}
 
 function basicAuth(user, pass) {
 	return { Authorization: 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64') }

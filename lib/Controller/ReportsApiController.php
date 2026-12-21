@@ -12,6 +12,7 @@ use OCA\ExpenseCheck\Db\CostCenterMapper;
 use OCA\ExpenseCheck\Exception\ClaimNotFoundException;
 use OCA\ExpenseCheck\Exception\ValidationException;
 use OCA\ExpenseCheck\Service\AccessControlService;
+use OCA\ExpenseCheck\Service\CostCenterAttributionService;
 use OCA\ExpenseCheck\Service\SettingsService;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -31,6 +32,8 @@ class ReportsApiController extends AApiController
 		AccessControlService $access,
 		private readonly ClaimMapper $claims,
 		private readonly ClaimLineMapper $lines,
+		private readonly \OCA\ExpenseCheck\Db\ClaimAllocationMapper $allocations,
+		private readonly CostCenterAttributionService $attribution,
 		private readonly CategoryMapper $categories,
 		private readonly CostCenterMapper $costCenters,
 		private readonly SettingsService $settings,
@@ -66,7 +69,8 @@ class ReportsApiController extends AApiController
 		$window = $this->claims->findSubmittedBetween($from, $to);
 		$totals = ['claims' => 0, 'org_total_minor' => 0];
 		$byClaimant = [];
-		$byCostCenter = [];
+		$claimIds = [];
+		$claimCurrency = [];
 		foreach ($window as $c) {
 			$totals['claims']++;
 			$totals['org_total_minor'] += $c->getOrgTotalMinor();
@@ -74,16 +78,57 @@ class ReportsApiController extends AApiController
 			$byClaimant[$uid]['uid'] = $uid;
 			$byClaimant[$uid]['claims'] = ($byClaimant[$uid]['claims'] ?? 0) + 1;
 			$byClaimant[$uid]['org_total_minor'] = ($byClaimant[$uid]['org_total_minor'] ?? 0) + $c->getOrgTotalMinor();
-			$ccId = $c->getCostCenterId() ?? 0;
-			$byCostCenter[$ccId]['id'] = $ccId ?: null;
-			$byCostCenter[$ccId]['claims'] = ($byCostCenter[$ccId]['claims'] ?? 0) + 1;
-			$byCostCenter[$ccId]['org_total_minor'] = ($byCostCenter[$ccId]['org_total_minor'] ?? 0) + $c->getOrgTotalMinor();
+			$claimIds[] = $c->getId();
+			$claimCurrency[$c->getId()] = $c->getCurrency();
 		}
 
 		// Resolve cost-center display names once, not per row.
 		$ccNames = [];
 		foreach ($this->costCenters->findAll() as $cc) {
 			$ccNames[$cc->getId()] = $cc->getCode() . ' — ' . $cc->getName();
+		}
+
+		// Lines + allocations loaded once; both rollups below read them.
+		$linesByClaim = [];
+		$lineIds = [];
+		foreach ($this->lines->findByClaims($claimIds) as $l) {
+			$linesByClaim[$l->getClaimId()][] = $l;
+			$lineIds[] = $l->getId();
+		}
+		$allocByLine = [];
+		foreach ($this->allocations->findByLineIds($lineIds) as $a) {
+			$allocByLine[$a->getLineId()][] = $a;
+		}
+
+		// Cost centers: each claim's org total is attributed to the cost
+		// centers its lines actually allocate to. The per-claim split is exact
+		// (CostCenterAttributionService), so the rows always sum back to the
+		// org total. The header cost center is only a fallback for claims whose
+		// lines carry no allocations.
+		$byCostCenter = [];
+		foreach ($window as $c) {
+			$weights = [];
+			foreach ($linesByClaim[$c->getId()] ?? [] as $l) {
+				foreach ($allocByLine[$l->getId()] ?? [] as $a) {
+					$ccId = (int)$a->getCostCenterId();
+					if ($ccId <= 0) {
+						continue;
+					}
+					$w = $a->getAmountMinor();
+					if ($w === null) {
+						$w = (int)round($l->getAmountMinor() * ((float)$a->getSharePercent) / 100);
+					}
+					$weights[$ccId] = ($weights[$ccId] ?? 0) + abs($w);
+				}
+			}
+			if ($weights === []) {
+				$weights = [$c->getCostCenterId() ?? 0 => 1];
+			}
+			foreach ($this->attribution->attribute($c->getOrgTotalMinor(), $weights) as $ccId => $amount) {
+				$byCostCenter[$ccId]['id'] = $ccId ?: null;
+				$byCostCenter[$ccId]['claims'] = ($byCostCenter[$ccId]['claims'] ?? 0) + 1;
+				$byCostCenter[$ccId]['org_total_minor'] = ($byCostCenter[$ccId]['org_total_minor'] ?? 0) + $amount;
+			}
 		}
 		foreach ($byCostCenter as &$row) {
 			$row['name'] = $row['id'] === null ? null : ($ccNames[$row['id']] ?? ('#' . $row['id']));
@@ -95,23 +140,20 @@ class ReportsApiController extends AApiController
 		foreach ($this->categories->findAll() as $cat) {
 			$catNames[$cat->getId()] = $cat->getCode() . ' — ' . $cat->getName();
 		}
-		$claimIds = [];
-		$claimCurrency = [];
-		foreach ($window as $c) {
-			$claimIds[] = $c->getId();
-			$claimCurrency[$c->getId()] = $c->getCurrency();
-		}
 		$byCategory = [];
-		foreach ($this->lines->findByClaims($claimIds) as $l) {
-			$cur = $claimCurrency[$l->getClaimId()] ?? '';
-			$key = $l->getCategoryId() . '|' . $cur;
-			$row = &$byCategory[$key];
-			$row['id'] = $l->getCategoryId();
-			$row['name'] = $catNames[$l->getCategoryId()] ?? ('#' . $l->getCategoryId());
-			$row['currency'] = $cur;
-			$row['lines'] = ($row['lines'] ?? 0) + 1;
-			$row['amount_minor'] = ($row['amount_minor'] ?? 0) + $l->getAmountMinor();
+		foreach ($linesByClaim as $cid => $claimLines) {
+			$cur = $claimCurrency[$cid] ?? '';
+			foreach ($claimLines as $l) {
+				$key = $l->getCategoryId() . '|' . $cur;
+				$row = &$byCategory[$key];
+				$row['id'] = $l->getCategoryId();
+				$row['name'] = $catNames[$l->getCategoryId()] ?? ('#' . $l->getCategoryId());
+				$row['currency'] = $cur;
+				$row['lines'] = ($row['lines'] ?? 0) + 1;
+				$row['amount_minor'] = ($row['amount_minor'] ?? 0) + $l->getAmountMinor();
+			}
 		}
+		unset($row);
 
 		// Anomalies: org totals above 3× the window median (NH-28 outliers).
 		$amounts = array_map(fn ($c) => $c->getOrgTotalMinor(), $window);

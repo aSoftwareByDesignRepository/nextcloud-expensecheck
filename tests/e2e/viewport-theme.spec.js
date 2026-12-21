@@ -21,25 +21,9 @@ const routes = [
 
 const widths = [320, 375, 768, 1024, 1280]
 
-/** Dark-theme --color-* values, mirroring NC's dark mode palette. */
-const DARK_VARS = `
-	:root {
-		--color-main-background: #171717 !important;
-		--color-main-text: #dbdbdb !important;
-		--color-background-hover: #232323 !important;
-		--color-border: #3b3b3b !important;
-		--color-border-dark: #4c4c4c !important;
-		--color-primary-element: #369 !important;
-		--color-primary-element-light: #2b2b2b !important;
-		--color-primary-element-text: #ffffff !important;
-		--color-text-maxcontrast: #8a8a8a !important;
-		--color-error: #e9322d !important;
-		--color-error-text: #ff8f8f !important;
-		--color-warning: #a06d00 !important;
-		--color-success: #46ba61 !important;
-		--color-main-background-blur: rgba(23,23,23,0.8) !important;
-	}
-`
+/** Dark theme is emulated through the real NC palette (prefers-color-scheme),
+ *  never a hand-injected subset of variables: a partial override leaves text
+ *  pairs from the light palette on dark surfaces and reports phantom failures. */
 
 test.describe.configure({ mode: 'serial' })
 
@@ -89,10 +73,10 @@ test.describe('viewport + theme proofs', () => {
 
 	test('WCAG 2.1 AA in dark theme (var-driven colors)', async () => {
 		await page.setViewportSize({ width: 1280, height: 900 })
+		await page.emulateMedia({ colorScheme: 'dark' })
 		for (const route of routes.slice(0, 4)) {
 			await page.goto(`${APP}${route.path}`)
 			await expect(page.locator(route.ready).first()).toBeAttached({ timeout: 30_000 })
-			await page.addStyleTag({ content: DARK_VARS })
 			const results = await new AxeBuilder({ page })
 				.include('#exp-main-content')
 				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -100,6 +84,7 @@ test.describe('viewport + theme proofs', () => {
 				.analyze()
 			expect(results.violations, `${route.path} dark: ${JSON.stringify(results.violations.map(v => v.id))}`).toEqual([])
 		}
+		await page.emulateMedia({ colorScheme: 'light' })
 	})
 
 	test('forced-colors mode keeps interactive controls usable', async ({ browser }) => {

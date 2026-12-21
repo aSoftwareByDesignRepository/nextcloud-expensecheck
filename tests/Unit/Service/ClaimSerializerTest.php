@@ -311,7 +311,7 @@ final class ClaimSerializerTest extends TestCase
 		$this->assertSame([
 			'id' => 21, 'claim_id' => 7, 'line_id' => 3, 'inbox' => true,
 			'name' => 'receipt.jpg', 'mime' => 'image/jpeg',
-			'size' => 2048, 'sha256' => 'deadbeef',
+			'size' => 2048, 'sha256' => 'deadbeef', 'created_at' => null,
 		], ClaimSerializer::attachmentDto($a));
 
 		$e = new ClaimEvent();

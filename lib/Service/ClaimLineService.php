@@ -150,7 +150,7 @@ class ClaimLineService
 		$existing = $this->lines->findClaimBySource((string)$line->getSourceApp(), (string)$line->getSourceRef());
 		if ($existing !== null && $existing['line_id'] !== $line->getId()) {
 			throw new DomainException('ALREADY_CLAIMED',
-				'This ' . $line->getSourceApp() . ' entry was already claimed in ' . $existing['claim_no'] . '.', 409);
+				'This entry was already claimed in another claim.', 409, ['claim_no' => (string)$existing['claim_no']]);
 		}
 	}
 
@@ -348,7 +348,7 @@ class ClaimLineService
 				$minLen = max(1, $category->getJustificationMinLength());
 				if (mb_strlen((string)$line->getJustification()) < $minLen) {
 					throw new DomainException('JUSTIFICATION_REQUIRED',
-						'This category needs a justification (min ' . $minLen . ' characters) above the threshold.', 422);
+						'This category needs a justification above the threshold.', 422);
 				}
 			}
 			$max = $category->getMaxAmountMinor();
@@ -454,7 +454,7 @@ class ClaimLineService
 				continue;
 			}
 			throw new DomainException('RECEIPT_REQUIRED',
-				'Category ' . $cat->getCode() . ' requires a receipt attachment.', 422);
+				'This category requires a receipt attachment.', 422);
 		}
 	}
 

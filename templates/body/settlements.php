@@ -1,5 +1,5 @@
 <?php /** @var \OCP\IL10N $l */ ?>
-<section class="exp-surface" data-exp-view="settlements" aria-labelledby="exp-settle-h">
+<section class="exp-surface" data-exp-view="settlements" data-exp-can-settle="<?php p(!empty($_['isFinance']) ? '1' : '0'); ?>" aria-labelledby="exp-settle-h">
 	<h2 id="exp-settle-h"><?php p($l->t('Settlement queue')); ?> <span class="exp-list-head__count" id="exp-settle-count" hidden></span></h2>
 	<div id="exp-settle-list" aria-live="polite"></div>
 	<form id="exp-settle-form" class="exp-form" hidden>

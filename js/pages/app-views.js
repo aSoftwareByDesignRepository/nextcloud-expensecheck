@@ -223,6 +223,8 @@
 			var occ = fld('occurred_on', t('Date'), 'date', { required: 'required', value: E.todayYmd() });
 			var amt = fld('amount', t('Amount'), 'text', { inputmode: 'decimal', 'aria-describedby': 'exp-line-' + i + '-amt-h' });
 			amt.classList.add('exp-input--amount');
+			var amtHint = el('p', { class: 'exp-hint', id: 'exp-line-' + i + '-amt-h', hidden: 'hidden' });
+			amt.insertAdjacentElement('afterend', amtHint);
 			var qty = fld('qty', t('Quantity'), 'text', { inputmode: 'decimal' });
 			var rateWrap = el('div', { class: 'exp-field' });
 			var rateId = 'exp-line-' + i + '-rate';
@@ -257,6 +259,12 @@
 				qty.required = !isReceipt;
 				rate.disabled = isReceipt;
 				rate.required = !isReceipt;
+				// Progressive disclosure: a receipt has an amount, a rated line
+				// has quantity × rate. Showing both sets at once is the clutter
+				// this form exists to avoid.
+				amt.closest('.exp-field').hidden = !isReceipt;
+				qty.closest('.exp-field').hidden = isReceipt;
+				rate.closest('.exp-field').hidden = isReceipt;
 				fxWrap.hidden = !isReceipt;
 				refillRates();
 				if (typeof refillCats === 'function') refillCats();
@@ -310,6 +318,7 @@
 			fxRow.appendChild(fxRate);
 			fxWrap.appendChild(fxRow);
 			var cats = [];
+			var lastAutoAmount = '';
 			function curCat() {
 				return cats.filter(function (x) { return String(x.id) === sel.value; })[0] || null;
 			}
@@ -323,6 +332,17 @@
 				attIn.required = needAtt;
 				occWrap.hidden = !needAtt;
 				occIn.required = needAtt;
+				// Standardkosten: prefill the category's default amount, but
+				// never overwrite what the claimant typed themselves.
+				var def = c && c.default_amount_minor;
+				if (def !== null && def !== undefined && (amt.value === '' || amt.value === lastAutoAmount)) {
+					amt.value = (Number(def) / 100).toFixed(2);
+					lastAutoAmount = amt.value;
+					amtHint.textContent = t('Standard amount from the category — change it if your receipt differs.');
+					amtHint.hidden = false;
+				} else if (!c || def === null || def === undefined) {
+					amtHint.hidden = true;
+				}
 				var th = c && c.justification_threshold_minor;
 				var needJust = !!(c && th !== null && amtMinor() >= th);
 				justWrap.hidden = !needJust;
@@ -692,7 +712,7 @@
 					lw.tbody.appendChild(el('tr', {}, [
 						tc(t('Description'), l.description),
 						tc(t('Type'), rateTypeLabel(l.line_type)),
-						tc(t('Date'), l.service_date ? fmtDate(l.service_date) : '—'),
+						tc(t('Date'), l.occurred_on ? fmtDate(l.occurred_on) : '—'),
 						tc(t('Amount'), el('span', { class: 'exp-num', text: money(l.amount_minor, l.currency || c.currency) }))
 					]));
 				});
@@ -700,16 +720,30 @@
 			}
 			attachHost.innerHTML = '';
 			var atts = c.attachments || [];
+			var lineById = {};
+			lines.forEach(function (ln) { lineById[String(ln.id)] = ln; });
 			if (atts.length === 0) {
 				attachHost.appendChild(el('p', { class: 'exp-empty', text: t('No attachments filed yet.') }));
 			} else {
-				var aw = tableWrap([t('Name'), t('Type'), t('Size'), t('Line')]);
+				var aw = tableWrap([t('Name'), t('Type'), t('Size'), t('Line')], true);
 				atts.forEach(function (a) {
+					var lineLabel = '—';
+					if (a.line_id) {
+						var ln2 = lineById[String(a.line_id)];
+						lineLabel = (ln2 && ln2.description) || ('#' + a.line_id);
+					} else if (a.inbox) {
+						lineLabel = t('Unfiled');
+					}
 					aw.tbody.appendChild(el('tr', {}, [
 						tc(t('Name'), el('strong', { text: a.name || ('#' + a.id) })),
 						tc(t('Type'), a.mime || '—'),
 						tc(t('Size'), a.size ? Math.ceil(a.size / 1024) + ' KB' : '—'),
-						tc(t('Line'), a.line_id ? '#' + a.line_id : '—')
+						tc(t('Line'), lineLabel),
+						actionsCell([el('a', {
+							class: 'exp-btn exp-btn--secondary exp-btn--sm',
+							href: E.appBase() + (E.boot.apiBase || '/api') + '/claims/' + id + '/attachments/' + a.id,
+							text: t('Download')
+						})])
 					]));
 				});
 				attachHost.appendChild(aw.wrap);
@@ -755,61 +789,90 @@
 				});
 			}
 			if (can.canWithdraw) {
-				act(t('Withdraw'), 'exp-btn--danger', function () {
-					E.confirmDialog(t('Withdraw this claim back to draft?')).then(function (ok) {
+				act(t('Withdraw'), 'exp-btn--secondary', function () {
+					E.confirmDialog(t('Withdraw this claim?'), t('It goes back to your drafts so you can edit it.'), { confirmLabel: t('Withdraw'), danger: false }).then(function (ok) {
 						if (!ok) return;
 						api('/claims/' + id + '/withdraw', { method: 'POST', json: { version: ver } }).then(reload, E.handleError);
 					});
 				});
 			}
+			function noteDialog(title, decision, danger, submitLabel) {
+				var fieldId = 'exp-note-' + decision;
+				var wrap = el('div', { class: 'exp-field' });
+				wrap.appendChild(el('label', { class: 'exp-label', 'for': fieldId, text: t('Reason') }));
+				var note = el('textarea', {
+					class: 'exp-input', id: fieldId, required: 'required',
+					rows: '3', maxlength: '2000'
+				});
+				wrap.appendChild(note);
+				wrap.appendChild(el('p', {
+					class: 'exp-hint',
+					text: t('Explain your decision so the claimant knows what to do next.')
+				}));
+				E.openDialog({
+					title: title, body: wrap, danger: danger, submitLabel: submitLabel,
+					onSubmit: function () {
+						return api('/claims/' + id + '/decisions', {
+							method: 'POST',
+							json: { decision: decision, note: note.value, version: ver }
+						}).then(reload);
+					}
+				});
+			}
 			if (can.canDecide) {
 				act(t('Approve'), 'exp-btn--primary', function () {
-					E.confirmDialog(t('Approve this claim?')).then(function (ok) {
+					E.confirmDialog(t('Approve this claim?'), t('It moves to the next approval step, or becomes ready for payout.'),
+						{ confirmLabel: t('Approve'), danger: false }).then(function (ok) {
 						if (!ok) return;
 						api('/claims/' + id + '/decisions', { method: 'POST', json: { decision: 'approved', version: ver } }).then(reload, E.handleError);
 					});
 				});
 				act(t('Request changes'), 'exp-btn--secondary', function () {
-					var note = document.createElement('textarea');
-					note.className = 'exp-input';
-					note.required = true;
-					note.name = 'note';
-					E.openDialog({
-						title: t('Request changes'), body: note, submitLabel: t('Send'),
-						onSubmit: function () {
-							return api('/claims/' + id + '/decisions', { method: 'POST', json: { decision: 'changes_requested', note: note.value, version: ver } }).then(reload);
-						}
-					});
+					noteDialog(t('Request changes'), 'changes_requested', false, t('Send back'));
 				});
 				act(t('Reject'), 'exp-btn--danger', function () {
-					var note = document.createElement('textarea');
-					note.className = 'exp-input';
-					note.required = true;
-					note.name = 'note';
-					E.openDialog({
-						title: t('Reject claim'), body: note, danger: true, submitLabel: t('Reject'),
-						onSubmit: function () {
-							return api('/claims/' + id + '/decisions', { method: 'POST', json: { decision: 'rejected', note: note.value, version: ver } }).then(reload);
-						}
-					});
+					noteDialog(t('Reject claim'), 'rejected', true, t('Reject'));
 				});
 			}
-			// Receipt attach on own editable claims.
+			// Receipt attach on own editable claims: goes through the claim
+			// attachment endpoint (the receipts-inbox endpoint captures an
+			// unfiled receipt and would silently not attach it to this claim).
 			if (can.canAttach) {
+				var attachBar = el('div', { class: 'exp-attach' });
+				var lineSel = el('select', { class: 'exp-select exp-attach__line', 'aria-label': t('Attach to line') });
+				lineSel.appendChild(el('option', { value: '', text: t('Whole claim (unfiled)') }));
+				lines.forEach(function (ln2, li) {
+					lineSel.appendChild(el('option', {
+						value: String(ln2.id),
+						text: (ln2.description || t('Line') + ' ' + (li + 1)) + ' · ' + money(ln2.amount_minor, ln2.currency || c.currency)
+					}));
+				});
 				var up = el('label', { class: 'exp-btn exp-btn--secondary' });
 				up.textContent = t('Attach receipt');
-				var fi = el('input', { type: 'file', class: 'exp-sr-only', accept: 'image/*,application/pdf' });
+				var fi = el('input', {
+					type: 'file', class: 'exp-sr-only',
+					accept: 'image/jpeg,image/png,image/webp,image/heic,application/pdf,application/xml,text/xml'
+				});
 				fi.addEventListener('change', function () {
 					if (!fi.files || !fi.files[0]) return;
 					var fdata = new FormData();
 					fdata.append('file', fi.files[0]);
-					fdata.append('claim_id', String(id));
-					api('/receipts-inbox', { method: 'POST', formData: fdata }).then(function () {
+					if (lineSel.value) fdata.append('line_id', lineSel.value);
+					fi.disabled = true;
+					up.textContent = t('Uploading…');
+					api('/claims/' + id + '/attachments', { method: 'POST', formData: fdata }).then(function () {
 						E.toast('success', t('Receipt attached.'));
-					}, E.handleError);
+						reload();
+					}, function (err) {
+						fi.disabled = false;
+						up.textContent = t('Attach receipt');
+						E.handleError(err);
+					});
 				});
 				up.appendChild(fi);
-				actions.appendChild(up);
+				attachBar.appendChild(lineSel);
+				attachBar.appendChild(up);
+				actions.appendChild(attachBar);
 			}
 		}
 		function reload() {
@@ -832,6 +895,60 @@
 		var list = document.getElementById('exp-receipts-list');
 		var empty = document.getElementById('exp-receipts-empty');
 		var file = document.getElementById('exp-receipt-file');
+		function fileIntoClaim(receipt) {
+			var wrap = el('div', { class: 'exp-form' });
+			var claimField = el('div', { class: 'exp-field' });
+			claimField.appendChild(el('label', { class: 'exp-label', 'for': 'exp-file-claim', text: t('Claim') }));
+			var claimSel = el('select', { class: 'exp-select', id: 'exp-file-claim', required: 'required' });
+			claimSel.appendChild(el('option', { value: '', text: t('Choose a claim…') }));
+			claimField.appendChild(claimSel);
+			var lineField = el('div', { class: 'exp-field' });
+			lineField.appendChild(el('label', { class: 'exp-label', 'for': 'exp-file-line', text: t('Line') }));
+			var lineSel = el('select', { class: 'exp-select', id: 'exp-file-line', required: 'required', disabled: 'disabled' });
+			lineSel.appendChild(el('option', { value: '', text: t('Choose a line…') }));
+			lineField.appendChild(lineSel);
+			wrap.appendChild(claimField);
+			wrap.appendChild(lineField);
+			api('/claims').then(function (d) {
+				((d && d.claims) || []).filter(function (c) { return c.can && c.can.canEdit; })
+					.forEach(function (c) {
+						claimSel.appendChild(el('option', {
+							value: String(c.id),
+							text: (c.claim_no || '#' + c.id) + ' · ' + (c.title || '')
+						}));
+					});
+			}, function () {});
+			claimSel.addEventListener('change', function () {
+				lineSel.innerHTML = '';
+				lineSel.appendChild(el('option', { value: '', text: t('Choose a line…') }));
+				lineSel.disabled = true;
+				if (!claimSel.value) return;
+				api('/claims/' + claimSel.value).then(function (d) {
+					var lines = (d && d.claim && d.claim.lines) || [];
+					lines.forEach(function (ln2) {
+						lineSel.appendChild(el('option', {
+							value: String(ln2.id),
+							text: (ln2.description || t('Line')) + ' · ' + money(ln2.amount_minor, ln2.currency)
+						}));
+					});
+					lineSel.disabled = lines.length === 0;
+				}, E.handleError);
+			});
+			E.openDialog({
+				title: t('File receipt into a claim'),
+				body: wrap,
+				submitLabel: t('File receipt'),
+				onSubmit: function () {
+					return api('/receipts-inbox/' + receipt.id + '/file', {
+						method: 'POST',
+						json: { claim_id: claimSel.value, line_id: lineSel.value }
+					}).then(function () {
+						E.toast('success', t('Receipt filed.'));
+						load();
+					});
+				}
+			});
+		}
 		function load() {
 			return listFetch(list, empty, function () { return api('/receipts-inbox'); }, function (data) {
 				var items = (data && data.receipts) || [];
@@ -853,11 +970,13 @@
 							}, E.handleError);
 						});
 					});
+					var fileBtn = el('button', { type: 'button', class: 'exp-btn exp-btn--secondary exp-btn--sm', text: t('File into claim') });
+					fileBtn.addEventListener('click', function () { fileIntoClaim(r); });
 					w.tbody.appendChild(el('tr', {}, [
-						tc(t('Receipt'), el('strong', { text: r.original_name || ('#' + r.id) })),
-						tc(t('Captured'), fmtDateTime(r.captured_at || r.uploaded_at)),
+						tc(t('Receipt'), el('strong', { text: r.name || ('#' + r.id) })),
+						tc(t('Captured'), fmtDateTime(r.created_at)),
 						tc(t('Type'), r.mime || '—'),
-						actionsCell([dl, del])
+						actionsCell([dl, fileBtn, del])
 					]));
 				});
 				list.appendChild(w.wrap);
@@ -894,7 +1013,8 @@
 		if (!group || !bar) { load(); }
 	};
 
-	views.settlements = function () {
+	views.settlements = function (root) {
+		var canSettle = !root || root.getAttribute('data-exp-can-settle') !== '0';
 		var list = document.getElementById('exp-settle-list');
 		var form = document.getElementById('exp-settle-form');
 		var batches = document.getElementById('exp-batches-list');
@@ -902,15 +1022,18 @@
 		listFetch(list, null, function () { return api('/settlements'); }, function (data) {
 			var items = (data && data.claims) || [];
 			if (items.length) {
-				list.appendChild(claimsTable(items, {
-					claimant: true,
-					selectLabel: t('Select'),
-					select: function (c, checked) {
+				var opts = { claimant: true };
+				// Auditors get the same rows read-only: no selection column and
+				// no settle form (the mutation is finance-gated server-side too).
+				if (canSettle) {
+					opts.selectLabel = t('Select');
+					opts.select = function (c, checked) {
 						if (checked) selected[c.id] = c.version;
 						else delete selected[c.id];
 						form.hidden = Object.keys(selected).length === 0;
-					}
-				}));
+					};
+				}
+				list.appendChild(claimsTable(items, opts));
 			}
 			return items.length;
 		}, document.getElementById('exp-settle-count'))();
@@ -1228,21 +1351,69 @@
 		load();
 	};
 
-	views['admin-cost-centers'] = function (root) {
+	views['admin-cost-centers'] = function () {
 		var ep = '/admin/cost-centers';
 		var list = document.getElementById('exp-cc-list');
 		var form = document.getElementById('exp-cc-form');
+		var idIn = document.getElementById('exp-cc-id');
+		var parentSel = document.getElementById('exp-cc-parent');
+		var activeCb = document.getElementById('exp-cc-active');
+		var cancelBtn = document.getElementById('exp-cc-cancel');
+		var formH = document.getElementById('exp-cc-form-h');
+		var byId = {};
+		function parentOptions(selfId) {
+			var cur = parentSel.value;
+			parentSel.innerHTML = '';
+			parentSel.appendChild(el('option', { value: '', text: t('None (top level)') }));
+			Object.keys(byId).map(Number).sort(function (a, b) { return a - b; }).forEach(function (cid) {
+				if (cid === selfId) return;
+				var c = byId[cid];
+				parentSel.appendChild(el('option', { value: String(cid), text: c.code + ' — ' + c.name }));
+			});
+			parentSel.value = cur;
+		}
+		function resetForm() {
+			form.reset();
+			idIn.value = '';
+			activeCb.checked = true;
+			document.getElementById('exp-cc-currency').value = 'EUR';
+			cancelBtn.hidden = true;
+			if (formH) formH.textContent = t('Add cost center');
+			parentOptions(0);
+		}
+		function fillForm(c) {
+			idIn.value = c.id;
+			document.getElementById('exp-cc-code').value = c.code || '';
+			document.getElementById('exp-cc-name').value = c.name || '';
+			document.getElementById('exp-cc-budget').value = c.budget_minor === null || c.budget_minor === undefined ? '' : (c.budget_minor / 100).toFixed(2);
+			document.getElementById('exp-cc-currency').value = c.currency || 'EUR';
+			activeCb.checked = !!c.active;
+			parentOptions(c.id);
+			parentSel.value = c.parent_id ? String(c.parent_id) : '';
+			cancelBtn.hidden = false;
+			if (formH) formH.textContent = t('Edit cost center');
+			form.scrollIntoView({ block: 'nearest' });
+		}
 		function load() {
 			return listFetch(list, null, function () { return api(ep); }, function (data) {
 				var items = ((data && data.cost_centers) || []).filter(function (c) { return !c.deleted; });
+				byId = {};
+				items.forEach(function (c) { byId[c.id] = c; });
+				parentOptions(idIn.value ? Number(idIn.value) : 0);
 				if (!items.length) return;
-				var w = tableWrap([t('Code'), t('Name'), t('Status')], true);
+				var w = tableWrap([t('Code'), t('Name'), t('Parent'), t('Budget'), t('Status')], true);
 				items.forEach(function (c) {
+					var editBtn = el('button', { type: 'button', class: 'exp-btn exp-btn--secondary exp-btn--sm', text: t('Edit') });
+					editBtn.addEventListener('click', function () { fillForm(c); });
+					var parent = c.parent_id && byId[c.parent_id] ? byId[c.parent_id].code : '—';
 					w.tbody.appendChild(el('tr', {}, [
 						tc(t('Code'), el('strong', { text: c.code || '—' })),
 						tc(t('Name'), c.name),
+						tc(t('Parent'), parent),
+						tc(t('Budget'), c.budget_minor === null || c.budget_minor === undefined ? '—' : money(c.budget_minor, c.currency)),
 						tc(t('Status'), E.badge(c.active ? 'success' : 'neutral', c.active ? t('Active') : t('Inactive'))),
 						actionsCell([
+							editBtn,
 							adminDeleteBtn(t('Delete {name}? It stays visible on existing claims.', { name: c.name }), ep + '/' + c.id, load)
 						])
 					]));
@@ -1255,11 +1426,20 @@
 			ev.preventDefault();
 			if (submitBtn) submitBtn.disabled = true;
 			var fd = new FormData(form);
-			api(ep, { method: 'POST', json: {
-				code: fd.get('code'), name: fd.get('name'), active: true
-			} }).then(function () { form.reset(); load(); }, E.handleError)
+			api(ep, {
+				method: 'POST', json: {
+					id: idIn.value || null,
+					code: fd.get('code'), name: fd.get('name'),
+					parent_id: fd.get('parent_id') || '',
+					budget: fd.get('budget') || '',
+					currency: (fd.get('currency') || '').toUpperCase(),
+					active: activeCb.checked ? '1' : ''
+				}
+			}).then(function () { resetForm(); load(); }, E.handleError)
 				.finally(function () { if (submitBtn) submitBtn.disabled = false; });
 		});
+		cancelBtn.addEventListener('click', resetForm);
+		resetForm();
 		load();
 	};
 
@@ -1278,9 +1458,9 @@
 						tc(t('Rate'), el('span', { class: 'exp-num', text: money(rt.rate_minor, rt.currency) })),
 						tc(t('Type'), rateTypeLabel(rt.rate_type)),
 						tc(t('Effective from'), rt.effective_from ? fmtDate(rt.effective_from) : '—'),
-						actionsCell([
-							adminDeleteBtn(t('Delete rate {name}?', { name: rt.name }), '/admin/rates/' + rt.id, load)
-						])
+						actionsCell(rt.effective_from && rt.effective_from <= E.todayYmd()
+							? [el('span', { class: 'exp-muted', text: t('Locked') })]
+							: [adminDeleteBtn(t('Delete rate {name}?', { name: rt.name }), '/admin/rates/' + rt.id, load)])
 					]));
 				});
 				list.appendChild(w.wrap);
@@ -1303,24 +1483,283 @@
 
 	views['admin-chains'] = function () {
 		var list = document.getElementById('exp-chains-list');
+		var form = document.getElementById('exp-chain-form');
+		var idIn = document.getElementById('exp-chain-id');
+		var nameIn = document.getElementById('exp-chain-name');
+		var minIn = document.getElementById('exp-chain-min');
+		var catSel = document.getElementById('exp-chain-cat');
+		var sortIn = document.getElementById('exp-chain-sort');
+		var activeCb = document.getElementById('exp-chain-active');
+		var stepsHost = document.getElementById('exp-chain-steps');
+		var addStep = document.getElementById('exp-chain-add-step');
+		var cancelBtn = document.getElementById('exp-chain-cancel');
+		var formH = document.getElementById('exp-chain-form-h');
+		var stepRefs = [];
+		var stepSeq = 0;
+		var categories = [];
+
+		api('/lookups').then(function (lk) {
+			categories = (lk && lk.categories) || [];
+			categories.forEach(function (c) {
+				catSel.appendChild(el('option', { value: String(c.id), text: c.name }));
+			});
+		}, function () { /* standalone form still saves; category stays "all" */ });
+
+		function routingLabel(ch) {
+			var bits = [];
+			if (ch.min_total_minor !== null && ch.min_total_minor !== undefined) {
+				bits.push('≥ ' + (ch.min_total_minor / 100).toFixed(2));
+			}
+			if (ch.category_id) {
+				var cat = categories.filter(function (c) { return String(c.id) === String(ch.category_id); })[0];
+				bits.push(cat ? cat.name : '#' + ch.category_id);
+			}
+			return bits.length ? bits.join(' · ') : t('Any claim');
+		}
+		function stepLabel(s) {
+			if (s.step_type === 'line_manager') return t('Line manager');
+			if (s.step_type === 'user') return s.user_id || t('Person');
+			return s.group_id || t('Group');
+		}
+		function addStepRow(prefill) {
+			prefill = prefill || {};
+			var nth = stepSeq++;
+			var row = el('div', { class: 'exp-chain-step' });
+			var head = el('div', { class: 'exp-chain-step__head' });
+			var typeId = 'exp-chain-step-type-' + nth;
+			var stepNo = el('span', { class: 'exp-chain-step__no', text: t('Step') + ' ' + (stepRefs.length + 1) });
+			head.appendChild(stepNo);
+			var typeSel = el('select', { class: 'exp-select', id: typeId, 'aria-label': t('Step type') });
+			[['group', t('Group')], ['user', t('Person')], ['line_manager', t('Line manager')]].forEach(function (o) {
+				typeSel.appendChild(el('option', { value: o[0], text: o[1] }));
+			});
+			typeSel.value = prefill.step_type || 'group';
+			head.appendChild(typeSel);
+			var rm = el('button', { type: 'button', class: 'exp-btn exp-btn--danger exp-btn--sm', text: t('Remove step') });
+			head.appendChild(rm);
+			row.appendChild(head);
+			var target = el('div', { class: 'exp-chain-step__target' });
+			row.appendChild(target);
+			var ref = { row: row, typeSel: typeSel, picker: null };
+			function renderTarget() {
+				target.innerHTML = '';
+				ref.picker = null;
+				if (typeSel.value === 'line_manager') {
+					target.appendChild(el('p', { class: 'exp-hint', text: t('Resolves the claimant’s line manager when the claim is submitted.') }));
+					return;
+				}
+				ref.picker = directoryPicker(
+					'exp-chain-step-' + nth + '-' + typeSel.value,
+					typeSel.value === 'group' ? t('Approver group') : t('Approver person'),
+					typeSel.value === 'group' ? '/admin/directory/groups' : '/admin/directory/users',
+					prefill.step_type === typeSel.value ? [prefill.group_id || prefill.user_id] : [],
+					{ single: true }
+				);
+				target.appendChild(ref.picker.wrap);
+			}
+			typeSel.addEventListener('change', renderTarget);
+			rm.addEventListener('click', function () {
+				stepRefs = stepRefs.filter(function (r) { return r !== ref; });
+				row.remove();
+			});
+			renderTarget();
+			stepsHost.appendChild(row);
+			stepRefs.push(ref);
+			E.clearFieldError(addStep);
+		}
+		function resetForm() {
+			form.reset();
+			idIn.value = '';
+			stepsHost.innerHTML = '';
+			stepRefs = [];
+			activeCb.checked = true;
+			sortIn.value = 0;
+			cancelBtn.hidden = true;
+			if (formH) formH.textContent = t('Add approval chain');
+		}
+		function fillForm(ch) {
+			idIn.value = ch.id;
+			nameIn.value = ch.name || '';
+			minIn.value = ch.min_total_minor === null || ch.min_total_minor === undefined ? '' : (ch.min_total_minor / 100).toFixed(2);
+			catSel.value = ch.category_id ? String(ch.category_id) : '';
+			sortIn.value = ch.sort || 0;
+			activeCb.checked = !!ch.active;
+			stepsHost.innerHTML = '';
+			stepRefs = [];
+			(ch.steps || []).forEach(function (s) { addStepRow(s); });
+			if (!(ch.steps || []).length) addStepRow();
+			cancelBtn.hidden = false;
+			if (formH) formH.textContent = t('Edit approval chain');
+			form.scrollIntoView({ block: 'nearest' });
+		}
 		function load() {
 			return listFetch(list, null, function () { return api('/admin/chains'); }, function (data) {
 				var items = (data && data.chains) || [];
 				if (!items.length) return;
-				var w = tableWrap([t('Chain'), t('Approvers')], true);
+				var w = tableWrap([t('Chain'), t('Routing'), t('Steps'), t('Status')], true);
 				items.forEach(function (ch) {
-					var del = adminDeleteBtn(t('Delete chain {name}?', { name: ch.name }), '/admin/chains/' + ch.id, load);
+					var edit = el('button', { type: 'button', class: 'exp-btn exp-btn--secondary exp-btn--sm', text: t('Edit') });
+					edit.addEventListener('click', function () { fillForm(ch); });
+					var off = el('button', {
+						type: 'button', class: 'exp-btn exp-btn--danger exp-btn--sm',
+						text: ch.active ? t('Deactivate') : t('Inactive')
+					});
+					off.disabled = !ch.active;
+					off.addEventListener('click', function () {
+						E.confirmDialog(t('Deactivate {name}?', { name: ch.name }),
+							t('Claims already in flight finish under their frozen routing. The chain stops being used for new claims; its history stays.'),
+							{ confirmLabel: t('Deactivate') }).then(function (ok) {
+							if (!ok) return;
+							api('/admin/chains/' + ch.id, { method: 'DELETE' }).then(function () {
+								E.toast('success', t('Chain deactivated.'));
+								load();
+							}, E.handleError);
+						});
+					});
 					w.tbody.appendChild(el('tr', {}, [
 						tc(t('Chain'), el('strong', { text: ch.name })),
-						tc(t('Approvers'), (ch.steps || []).map(function (s) { return s.approver_uid; }).join(' → ')),
-						actionsCell([del])
+						tc(t('Routing'), routingLabel(ch)),
+						tc(t('Steps'), (ch.steps || []).map(stepLabel).join(' → ') || '—'),
+						tc(t('Status'), E.badge(ch.active ? 'success' : 'neutral', ch.active ? t('Active') : t('Inactive'))),
+						actionsCell([edit, off])
 					]));
 				});
 				list.appendChild(w.wrap);
 			})();
 		}
+		addStep.addEventListener('click', function () { addStepRow(); });
+		cancelBtn.addEventListener('click', resetForm);
+		form.addEventListener('submit', function (ev) {
+			ev.preventDefault();
+			var steps = [];
+			var bad = false;
+			stepRefs.forEach(function (r) {
+				var entry = { step_type: r.typeSel.value };
+				if (r.typeSel.value === 'group') {
+					var gid = r.picker ? r.picker.ids()[0] : '';
+					if (!gid) { bad = true; if (r.picker) E.markFieldError(r.picker.input, t('Choose a group.')); }
+					entry.group_id = gid;
+				} else if (r.typeSel.value === 'user') {
+					var uid = r.picker ? r.picker.ids()[0] : '';
+					if (!uid) { bad = true; if (r.picker) E.markFieldError(r.picker.input, t('Choose a person.')); }
+					entry.user_id = uid;
+				}
+				steps.push(entry);
+			});
+			if (!stepRefs.length) {
+				bad = true;
+				E.markFieldError(addStep, t('Add at least one approval step.'));
+			}
+			if (bad) {
+				var firstBad = form.querySelector('[aria-invalid="true"]');
+				if (firstBad) firstBad.focus();
+				return;
+			}
+			var submitBtn = form.querySelector('button[type="submit"]');
+			if (submitBtn) submitBtn.disabled = true;
+			api('/admin/chains', {
+				method: 'POST', json: {
+					id: idIn.value || null,
+					name: nameIn.value,
+					active: activeCb.checked ? '1' : '0',
+					min_total: minIn.value,
+					category_id: catSel.value,
+					sort: sortIn.value,
+					steps: steps
+				}
+			}).then(function () {
+				E.toast('success', t('Approval chain saved.'));
+				resetForm();
+				load();
+			}, E.handleError).finally(function () { if (submitBtn) submitBtn.disabled = false; });
+		});
+		resetForm();
 		load();
 	};
+
+	/* Accessible directory picker (people-search contract): search combobox →
+	 * listbox → removable chips. Used by access settings and approval-chain
+	 * steps; every uid/gid field in the admin UI goes through it, never a raw
+	 * text input. opts.single keeps exactly one chip (a chain step targets one
+	 * approver). */
+	function directoryPicker(id, labelText, endpoint, initial, opts) {
+		opts = opts || {};
+		var wrap = el('div', { class: 'exp-field' });
+		wrap.appendChild(el('label', { class: 'exp-label', 'for': id, text: labelText }));
+		var chips = el('ul', { class: 'exp-chip-list' });
+		var sel = {};
+		function addChip(cid) {
+			if (!cid || sel[cid] !== undefined) return;
+			if (opts.single) {
+				sel = {};
+				chips.innerHTML = '';
+			}
+			sel[cid] = true;
+			var li = el('li', { class: 'exp-chip' });
+			li.appendChild(el('span', { text: cid }));
+			var rm = el('button', { type: 'button', class: 'exp-chip__remove', 'aria-label': t('Remove'), text: '×' });
+			rm.addEventListener('click', function () { delete sel[cid]; li.remove(); });
+			li.appendChild(rm);
+			chips.appendChild(li);
+		}
+		(initial || []).forEach(addChip);
+		var box = el('input', {
+			class: 'exp-input', id: id, type: 'search', role: 'combobox',
+			'aria-expanded': 'false', 'aria-autocomplete': 'list',
+			'aria-controls': id + '-list', autocomplete: 'off',
+			placeholder: t('Search…')
+		});
+		var sug = el('ul', { class: 'exp-picker', id: id + '-list', role: 'listbox', hidden: 'hidden' });
+		var gen = 0, active = -1, results = [];
+		function closeList() { sug.hidden = true; box.setAttribute('aria-expanded', 'false'); active = -1; }
+		function paint() {
+			sug.innerHTML = '';
+			active = -1;
+			if (!results.length) { closeList(); return; }
+			results.forEach(function (r, i) {
+				var opt = el('li', {
+					class: 'exp-picker__item', role: 'option', id: id + '-opt-' + i,
+					'aria-selected': 'false',
+					text: r.name && r.name !== r.id ? r.name + ' (' + r.id + ')' : r.id
+				});
+				opt.addEventListener('mousedown', function (e) { e.preventDefault(); addChip(r.id); box.value = ''; closeList(); });
+				sug.appendChild(opt);
+			});
+			sug.hidden = false;
+			box.setAttribute('aria-expanded', 'true');
+		}
+		var deb = null;
+		box.addEventListener('input', function () {
+			clearTimeout(deb);
+			var q = box.value.trim();
+			var myGen = ++gen;
+			deb = setTimeout(function () {
+				api(endpoint + '?q=' + encodeURIComponent(q)).then(function (d) {
+					if (myGen !== gen) return; // stale-response guard
+					results = ((d && (d.users || d.groups)) || []).map(function (u) { return { id: u.uid || u.gid, name: u.name }; });
+					paint();
+				}, closeList);
+			}, 200);
+		});
+		box.addEventListener('keydown', function (e) {
+			var optEls = sug.querySelectorAll('.exp-picker__item');
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				if (!optEls.length) return;
+				e.preventDefault();
+				active = e.key === 'ArrowDown' ? (active + 1) % optEls.length : (active - 1 + optEls.length) % optEls.length;
+				optEls.forEach(function (o, i) { o.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
+				box.setAttribute('aria-activedescendant', optEls[active].id);
+			} else if (e.key === 'Enter' && active >= 0 && results[active]) {
+				e.preventDefault();
+				addChip(results[active].id); box.value = ''; closeList();
+			} else if (e.key === 'Escape') { closeList(); }
+		});
+		box.addEventListener('blur', function () { setTimeout(closeList, 150); });
+		wrap.appendChild(chips);
+		wrap.appendChild(box);
+		wrap.appendChild(sug);
+		return { wrap: wrap, input: box, ids: function () { return Object.keys(sel); } };
+	}
 
 	function renderAccessSettings(body) {
 		listFetch(body, null, function () { return api('/admin/access'); }, function (data) {
@@ -1347,80 +1786,6 @@
 				t('Restricted — listed people only'),
 				t('Only the users and groups below — plus app admins — can open the app.')));
 			form.appendChild(cards);
-
-			function directoryPicker(id, labelText, endpoint, initial) {
-				var wrap = el('div', { class: 'exp-field' });
-				wrap.appendChild(el('label', { class: 'exp-label', 'for': id, text: labelText }));
-				var chips = el('ul', { class: 'exp-chip-list' });
-				var sel = {};
-				function addChip(cid) {
-					if (!cid || sel[cid] !== undefined) return;
-					sel[cid] = true;
-					var li = el('li', { class: 'exp-chip' });
-					li.appendChild(el('span', { text: cid }));
-					var rm = el('button', { type: 'button', class: 'exp-chip__remove', 'aria-label': t('Remove'), text: '×' });
-					rm.addEventListener('click', function () { delete sel[cid]; li.remove(); });
-					li.appendChild(rm);
-					chips.appendChild(li);
-				}
-				(initial || []).forEach(addChip);
-				var box = el('input', {
-					class: 'exp-input', id: id, type: 'search', role: 'combobox',
-					'aria-expanded': 'false', 'aria-autocomplete': 'list',
-					'aria-controls': id + '-list', autocomplete: 'off',
-					placeholder: t('Search…')
-				});
-				var sug = el('ul', { class: 'exp-picker', id: id + '-list', role: 'listbox', hidden: 'hidden' });
-				var gen = 0, active = -1, results = [];
-				function closeList() { sug.hidden = true; box.setAttribute('aria-expanded', 'false'); active = -1; }
-				function paint() {
-					sug.innerHTML = '';
-					active = -1;
-					if (!results.length) { closeList(); return; }
-					results.forEach(function (r, i) {
-						var opt = el('li', {
-							class: 'exp-picker__item', role: 'option', id: id + '-opt-' + i,
-							'aria-selected': 'false',
-							text: r.name && r.name !== r.id ? r.name + ' (' + r.id + ')' : r.id
-						});
-						opt.addEventListener('mousedown', function (e) { e.preventDefault(); addChip(r.id); box.value = ''; closeList(); });
-						sug.appendChild(opt);
-					});
-					sug.hidden = false;
-					box.setAttribute('aria-expanded', 'true');
-				}
-				var deb = null;
-				box.addEventListener('input', function () {
-					clearTimeout(deb);
-					var q = box.value.trim();
-					var myGen = ++gen;
-					deb = setTimeout(function () {
-						api(endpoint + '?q=' + encodeURIComponent(q)).then(function (d) {
-							if (myGen !== gen) return; // stale-response guard
-							results = ((d && (d.users || d.groups)) || []).map(function (u) { return { id: u.uid || u.gid, name: u.name }; });
-							paint();
-						}, closeList);
-					}, 200);
-				});
-				box.addEventListener('keydown', function (e) {
-					var opts = sug.querySelectorAll('.exp-picker__item');
-					if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-						if (!opts.length) return;
-						e.preventDefault();
-						active = e.key === 'ArrowDown' ? (active + 1) % opts.length : (active - 1 + opts.length) % opts.length;
-						opts.forEach(function (o, i) { o.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
-						box.setAttribute('aria-activedescendant', opts[active].id);
-					} else if (e.key === 'Enter' && active >= 0 && results[active]) {
-						e.preventDefault();
-						addChip(results[active].id); box.value = ''; closeList();
-					} else if (e.key === 'Escape') { closeList(); }
-				});
-				box.addEventListener('blur', function () { setTimeout(closeList, 150); });
-				wrap.appendChild(chips);
-				wrap.appendChild(box);
-				wrap.appendChild(sug);
-				return { wrap: wrap, ids: function () { return Object.keys(sel); } };
-			}
 
 			var users = directoryPicker('exp-acc-users', t('Allowed users'), '/admin/directory/users', acc.allowed_user_ids);
 			var groups = directoryPicker('exp-acc-groups', t('Allowed groups'), '/admin/directory/groups', acc.allowed_group_ids);
@@ -1606,6 +1971,80 @@
 			}
 			renderCoex();
 		})();
+	};
+
+	views.periods = function () {
+		var list = document.getElementById('exp-periods-list');
+		var form = document.getElementById('exp-period-form');
+		var nameIn = document.getElementById('exp-period-name');
+		var startIn = document.getElementById('exp-period-start');
+		var endIn = document.getElementById('exp-period-end');
+		var carry = document.getElementById('exp-period-carry');
+		// Smart default: the month that just ended is what finance closes.
+		var now = new Date();
+		var prevStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+		var prevEnd = new Date(now.getFullYear(), now.getMonth(), 0);
+		function ymd(d) {
+			return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+		}
+		if (!startIn.value) startIn.value = ymd(prevStart);
+		if (!endIn.value) endIn.value = ymd(prevEnd);
+		if (!nameIn.value) nameIn.value = ymd(prevStart).slice(0, 7);
+
+		function load() {
+			return listFetch(list, null, function () { return api('/periods'); }, function (data) {
+				var items = (data && data.periods) || [];
+				if (!items.length) return;
+				var w = tableWrap([t('Period'), t('From'), t('To'), t('Status'), t('Closed')], true);
+				items.forEach(function (p) {
+					var actions = [];
+					if (p.status === 'closed') {
+						var re = el('button', { type: 'button', class: 'exp-btn exp-btn--secondary exp-btn--sm', text: t('Reopen') });
+						re.addEventListener('click', function () {
+							var fieldId = 'exp-period-reason-' + p.id;
+							var wrap = el('div', { class: 'exp-field' });
+							wrap.appendChild(el('label', { class: 'exp-label', 'for': fieldId, text: t('Reason') }));
+							var reason = el('textarea', { class: 'exp-input', id: fieldId, required: 'required', rows: '3', maxlength: '2000' });
+							wrap.appendChild(reason);
+							wrap.appendChild(el('p', { class: 'exp-hint', text: t('Reopening is audited. Settled claims stay settled.') }));
+							E.openDialog({
+								title: t('Reopen {name}?', { name: p.name }), body: wrap, submitLabel: t('Reopen'),
+								onSubmit: function () {
+									return api('/periods/' + p.id + '/reopen', { method: 'POST', json: { reason: reason.value } })
+										.then(function () { E.toast('success', t('Period reopened.')); load(); });
+								}
+							});
+						});
+						actions.push(re);
+					}
+					w.tbody.appendChild(el('tr', {}, [
+						tc(t('Period'), el('strong', { text: p.name })),
+						tc(t('From'), fmtDate(p.start_on)),
+						tc(t('To'), fmtDate(p.end_on)),
+						tc(t('Status'), E.badge(p.status === 'closed' ? 'warn' : 'success', p.status === 'closed' ? t('Closed') : t('Open'))),
+						tc(t('Closed'), p.closed_at ? fmtDateTime(p.closed_at) + (p.closed_by ? ' · ' + p.closed_by : '') : '—'),
+						actionsCell(actions)
+					]));
+				});
+				list.appendChild(w.wrap);
+			})();
+		}
+		form.addEventListener('submit', function (ev) {
+			ev.preventDefault();
+			var btn = form.querySelector('button[type="submit"]');
+			if (btn) btn.disabled = true;
+			api('/periods', {
+				method: 'POST', json: {
+					name: nameIn.value, start_on: startIn.value, end_on: endIn.value,
+					carry_over: carry.checked ? '1' : '0'
+				}
+			}).then(function () {
+				E.toast('success', t('Period closed.'));
+				form.reset();
+				load();
+			}, E.handleError).finally(function () { if (btn) btn.disabled = false; });
+		});
+		load();
 	};
 
 	views.index = function () {

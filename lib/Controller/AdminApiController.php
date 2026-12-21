@@ -101,7 +101,7 @@ class AdminApiController extends AApiController
 	{
 		$this->assertAdmin();
 		$b = $this->body();
-		$id = isset($b['id']) && $b['id'] !== '' ? (int)$b['id'] : null;
+		$id = $this->entityId();
 		$cat = $this->categoryService->saveCategory($id, $b, $this->uid());
 		return new JSONResponse(['ok' => true, 'id' => $cat->getId()]);
 	}
@@ -137,7 +137,7 @@ class AdminApiController extends AApiController
 	{
 		$this->assertAdmin();
 		$b = $this->body();
-		$id = isset($b['id']) && $b['id'] !== '' ? (int)$b['id'] : null;
+		$id = $this->entityId();
 		try {
 			$eff = new \DateTimeImmutable($this->str($b, 'effective_from', 10));
 		} catch (\Throwable) {
@@ -188,7 +188,7 @@ class AdminApiController extends AApiController
 	{
 		$this->assertAdmin();
 		$b = $this->body();
-		$id = isset($b['id']) && $b['id'] !== '' ? (int)$b['id'] : null;
+		$id = $this->entityId();
 		$cc = $this->categoryService->saveCostCenter($id, $b, $this->uid());
 		return new JSONResponse(['ok' => true, 'id' => $cc->getId()]);
 	}
@@ -237,7 +237,7 @@ class AdminApiController extends AApiController
 	{
 		$this->assertAdmin();
 		$b = $this->body();
-		$id = isset($b['id']) && $b['id'] !== '' ? (int)$b['id'] : null;
+		$id = $this->entityId();
 		$name = $this->str($b, 'name', 191);
 		if ($name === '') {
 			throw new ValidationException(['name' => 'required']);

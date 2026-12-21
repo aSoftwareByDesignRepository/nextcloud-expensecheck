@@ -92,6 +92,7 @@ page#inbox|GET|/inbox|
 page#index|GET|/|
 page#license|GET|/license|
 page#newClaim|GET|/claims/new|
+page#periods|GET|/periods|
 page#rates|GET|/rates|
 page#receiptsInbox|GET|/receipts|
 page#reports|GET|/reports|

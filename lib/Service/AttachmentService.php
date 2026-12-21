@@ -71,7 +71,7 @@ class AttachmentService
 			}
 			$count = count($this->attachments->findByLine($line->getId()));
 			if ($count >= $this->settings->attachmentMaxFiles()) {
-				throw new DomainException('TOO_MANY_FILES', 'A line can hold at most ' . $this->settings->attachmentMaxFiles() . ' receipts.', 422);
+				throw new DomainException('TOO_MANY_FILES', 'This line already holds the maximum number of receipts.', 422);
 			}
 			$claimBytes = 0;
 			foreach ($this->attachments->findByClaim($claim->getId()) as $a) {
@@ -123,7 +123,7 @@ class AttachmentService
 		}
 		$count = count($this->attachments->findByLine($line->getId()));
 		if ($count >= $this->settings->attachmentMaxFiles()) {
-			throw new DomainException('TOO_MANY_FILES', 'A line can hold at most ' . $this->settings->attachmentMaxFiles() . ' receipts.', 422);
+			throw new DomainException('TOO_MANY_FILES', 'This line already holds the maximum number of receipts.', 422);
 		}
 		$claimBytes = 0;
 		foreach ($this->attachments->findByClaim($claim->getId()) as $a) {

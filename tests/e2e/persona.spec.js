@@ -163,12 +163,24 @@ test.describe('persona sweep — nav/API parity per role', () => {
 		try {
 			occ(['config:app:set', 'expensecheck', 'access_restriction_enabled', '--value=1'])
 			occ(['config:app:set', 'expensecheck', 'access_allowed_user_ids', '--value=["expe2eweb"]'])
+			// occ writes appconfig out-of-band from the FPM workers; a worker
+			// that just served a request can still hold the previous value in
+			// its local cache. Poll for the door to take effect instead of
+			// asserting on the first hit (observed as a rare false red).
+			await expect.poll(async () => (await emp.goto(`${APP}/`))?.status(), {
+				timeout: 30_000,
+				message: 'access door did not close for employee',
+			}).toBe(403)
 			// Page navigation → styled HTML denied surface (sibling parity)
 			const resp = await emp.goto(`${APP}/`)
 			expect(resp?.status()).toBe(403)
 			expect(resp?.headers()['content-type']).toContain('text/html')
 			await expect(emp.locator('body')).toContainText(/denied|eingeschränkt|no access/i)
 			// API request → machine-readable JSON contract
+			await expect.poll(async () => (await emp.request.get(`${APP}/api/claims`)).status(), {
+				timeout: 30_000,
+				message: 'access door did not close for employee API',
+			}).toBe(403)
 			const apiResp = await emp.request.get(`${APP}/api/claims`)
 			expect(apiResp.status()).toBe(403)
 			const body = await apiResp.json()

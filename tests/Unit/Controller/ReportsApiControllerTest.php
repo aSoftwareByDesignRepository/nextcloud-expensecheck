@@ -48,6 +48,8 @@ class ReportsApiControllerTest extends TestCase {
 		$this->settings->method('orgCurrency')->willReturn('EUR');
 		$this->ctrl = new ReportsApiController(
 			$this->request, $this->access, $this->claims, $this->lines,
+			$this->createMock(\OCA\ExpenseCheck\Db\ClaimAllocationMapper::class),
+			new \OCA\ExpenseCheck\Service\CostCenterAttributionService(),
 			$this->categories, $this->costCenters, $this->settings);
 	}
 

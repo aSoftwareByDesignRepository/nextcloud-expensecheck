@@ -20,6 +20,7 @@ use OCP\IRequest;
 use OCP\IUser;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
+use OCP\IL10N;
 use OCP\L10N\IFactory;
 
 use PHPUnit\Framework\MockObject\MockObject;
@@ -44,6 +45,15 @@ final class MiddlewareTest extends TestCase
 		$this->logger = $this->createStub(LoggerInterface::class);
 	}
 
+	private function l10nFactory(): IFactory
+	{
+		$l = $this->createStub(IL10N::class);
+		$l->method('t')->willReturnCallback(fn (string $text) => $text);
+		$factory = $this->createStub(IFactory::class);
+		$factory->method('get')->willReturn($l);
+		return $factory;
+	}
+
 	private function requestWith(string $path, array $headers = [], string $method = 'GET'): IRequest&MockObject
 	{
 		$r = $this->createMock(IRequest::class);
@@ -59,7 +69,7 @@ final class MiddlewareTest extends TestCase
 	public function testDomainExceptionMapsCodeAndStatus(): void
 	{
 		$mw = new ApiExceptionMiddleware($this->requestWith('/index.php/apps/expensecheck/api/claims'),
-			$this->createStub(IFactory::class), $this->logger);
+			$this->l10nFactory(), $this->logger);
 		$e = new DomainException('VERSION_CONFLICT', 'stale', 409);
 		$res = $mw->afterException(new \stdClass(), 'x', $e);
 		$body = $res->getData();
@@ -73,7 +83,7 @@ final class MiddlewareTest extends TestCase
 	public function testValidationExceptionCarriesFields(): void
 	{
 		$mw = new ApiExceptionMiddleware($this->requestWith('/apps/expensecheck/api/claims'),
-			$this->createStub(IFactory::class), $this->logger);
+			$this->l10nFactory(), $this->logger);
 		$res = $mw->afterException(new \stdClass(), 'x', new ValidationException(['note' => 'required']));
 		$this->assertSame('VALIDATION_FAILED', $res->getData()['error']);
 		$this->assertSame(['note' => 'required'], $res->getData()['fields']);
@@ -91,15 +101,11 @@ final class MiddlewareTest extends TestCase
 
 	public function testUnknownExceptionBecomesGeneric500WithoutLeak(): void
 	{
-		$l10n = $this->createStub(\OCP\IL10N::class);
-		$l10n->method('t')->willReturn('an_error_occurred');
-		$factory = $this->createStub(IFactory::class);
-		$factory->method('get')->willReturn($l10n);
-		$mw = new ApiExceptionMiddleware($this->requestWith('/apps/expensecheck/api/claims'), $factory, $this->logger);
+		$mw = new ApiExceptionMiddleware($this->requestWith('/apps/expensecheck/api/claims'), $this->l10nFactory(), $this->logger);
 		$res = $mw->afterException(new \stdClass(), 'x', new \RuntimeException('sensitive-sql-detail'));
 		$this->assertSame(500, $res->getStatus());
 		$this->assertSame('internal_error', $res->getData()['error']);
-		$this->assertSame('an_error_occurred', $res->getData()['message']);
+		$this->assertSame('An unexpected error occurred. Please try again.', $res->getData()['message']);
 		$this->assertStringNotContainsString('sensitive-sql-detail', json_encode($res->getData()));
 	}
 
@@ -107,7 +113,7 @@ final class MiddlewareTest extends TestCase
 	{
 		$mw = new ApiExceptionMiddleware(
 			$this->requestWith('/index.php/apps/expensecheck/claims', ['accept' => 'application/json']),
-			$this->createStub(IFactory::class), $this->logger);
+			$this->l10nFactory(), $this->logger);
 		$res = $mw->afterException(new \stdClass(), 'x', new DomainException('X', 'm', 409));
 		$this->assertSame('X', $res->getData()['error']);
 	}

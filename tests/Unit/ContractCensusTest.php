@@ -354,6 +354,15 @@ final class ContractCensusTest extends TestCase
 			'error codes emitted without a §10.4/dictionary entry: ' . implode(', ', $missing));
 	}
 
+	public function testDashboardWidgetIsSelfContained(): void
+	{
+		$src = (string)file_get_contents(\dirname(__DIR__, 2) . '/js/dashboard-widget.js');
+		$this->assertStringContainsString('[data-id="expensecheck"]', $src,
+			'dashboard widget must mount the panel Nextcloud creates for widget id expensecheck');
+		$this->assertStringNotContainsString('window.EXP', $src,
+			'dashboard widget runs outside the app page: it must not depend on the EXP kernel');
+	}
+
 	public function testStateMachineMatchesSpec(): void
 	{
 		// §10.2 as-shipped map. Documented deltas vs the spec diagram

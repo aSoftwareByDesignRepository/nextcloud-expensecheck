@@ -16,6 +16,7 @@ const routes = [
 	{ path: '/receipts', ready: '#exp-receipts-list' },
 	{ path: '/all', ready: '#exp-all-list' },
 	{ path: '/settlements', ready: '#exp-settle-list' },
+	{ path: '/periods', ready: '#exp-periods-list' },
 	{ path: '/reports', ready: '#exp-reports-body' },
 	{ path: '/categories', ready: '#exp-cat-list' },
 	{ path: '/rates', ready: '#exp-rates-list' },

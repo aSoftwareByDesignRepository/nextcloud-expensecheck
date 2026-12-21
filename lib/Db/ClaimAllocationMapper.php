@@ -40,6 +40,23 @@ class ClaimAllocationMapper extends QBMapper
 		return $this->findEntities($qb);
 	}
 
+	/**
+	 * Bulk load for report aggregation (avoids one query per line).
+	 * @param list<int> $lineIds
+	 * @return list<ClaimAllocation>
+	 */
+	public function findByLineIds(array $lineIds): array
+	{
+		if ($lineIds === []) {
+			return [];
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from($this->getTableName())
+			->where($qb->expr()->in('line_id', $qb->createNamedParameter($lineIds, \OCP\DB\QueryBuilder\IQueryBuilder::PARAM_INT_ARRAY)))
+			->orderBy('line_id', 'ASC')->addOrderBy('id', 'ASC');
+		return $this->findEntities($qb);
+	}
+
 	public function deleteByLine(int $lineId): void
 	{
 		$qb = $this->db->getQueryBuilder();

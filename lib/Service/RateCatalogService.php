@@ -36,7 +36,7 @@ class RateCatalogService
 		}
 		$rate = $this->rates->findEffective($rateType, $code, $occurredOn);
 		if ($rate === null) {
-			throw new DomainException('RATE_MISSING', 'No ' . $rateType . ' rate "' . $code . '" is effective on ' . $occurredOn->format('Y-m-d') . '.', 422);
+			throw new DomainException('RATE_MISSING', 'No rate is effective on the claimed date.', 422);
 		}
 		return $rate;
 	}

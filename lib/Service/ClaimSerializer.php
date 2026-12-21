@@ -151,6 +151,7 @@ class ClaimSerializer
 			'mime' => $a->getMime(),
 			'size' => $a->getSize(),
 			'sha256' => $a->getSha256(),
+			'created_at' => $a->getCreatedAt()?->format('Y-m-d H:i:s'),
 		];
 	}
 
