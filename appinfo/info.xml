@@ -487,7 +487,7 @@ ExpenseCheck 在您自架的 Nextcloud 上處理員工費用償付。申請可�
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
 	]]></description>
-	<version>1.0.7</version>
+	<version>1.0.8</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
 	<namespace>ExpenseCheck</namespace>
