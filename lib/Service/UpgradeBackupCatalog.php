@@ -36,6 +36,9 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
+		'ec_agent_audit',
+		'ec_agent_tokens',
+		'ec_agent_webhooks',
 		'exp_attachments',
 		'exp_audit_log',
 		'exp_categories',
