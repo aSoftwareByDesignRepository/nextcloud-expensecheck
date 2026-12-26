@@ -159,6 +159,7 @@ class DigestMailService
 		if (method_exists($message, 'setAutoSubmitted')) {
 			$message->setAutoSubmitted(\OCP\Mail\Headers\AutoSubmitted::VALUE_AUTO_GENERATED);
 		}
+		// outbound-mail-guard:ok — digest recipients are instance users + their registered delegates only; bounded system mail
 		$this->mailer->send($message);
 	}
 
