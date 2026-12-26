@@ -1,0 +1,721 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ExpenseCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\ExpenseCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 12 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\ConfigTransfer\\TransferHooks\:\:createSafetySnapshot\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\ConfigTransfer\\TransferHooks\:\:normalizeValue\(\) should return string but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\ConfigTransfer\\TransferHooks\:\:settingsSectionForKey\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\AApiController\:\:str\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/AApiController.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\ManagerMap\:\:setManagerUids\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Parameter \#2 \$allowedUsers of method OCA\\ExpenseCheck\\Service\\AccessControlService\:\:writeAccessPolicy\(\) expects list\<string\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Parameter \#3 \$allowedGroups of method OCA\\ExpenseCheck\\Service\\AccessControlService\:\:writeAccessPolicy\(\) expects list\<string\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Parameter \#4 \$appAdmins of method OCA\\ExpenseCheck\\Service\\AccessControlService\:\:writeAccessPolicy\(\) expects list\<string\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\ExpenseCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\ExpenseCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\ClaimApiController\:\:applyLineAction\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ClaimApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\ClaimApiController\:\:downloadAttachment\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/ClaimApiController.php
+
+		-
+			message: '#^Parameter \#1 \$c of method OCA\\ExpenseCheck\\Service\\ClaimSerializer\:\:detail\(\) expects OCA\\ExpenseCheck\\Db\\Claim, OCA\\ExpenseCheck\\Db\\Claim\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ClaimApiController.php
+
+		-
+			message: '#^Parameter \#3 \$allocs of method OCA\\ExpenseCheck\\Service\\ClaimLineService\:\:addLine\(\) expects list\<array\<string, mixed\>\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ClaimApiController.php
+
+		-
+			message: '#^Parameter \#3 \$allocs of method OCA\\ExpenseCheck\\Service\\ClaimLineService\:\:addLine\(\) expects list\<array\<string, mixed\>\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/IngressApiController.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: lib/Controller/IntegrationsApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\IntegrationsApiController\:\:claimLineIntoDraft\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/IntegrationsApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\IntegrationsApiController\:\:resolveAllocations\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/IntegrationsApiController.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: lib/Controller/IntegrationsApiController.php
+
+		-
+			message: '#^Offset ''customerId'' does not exist on array\{payload\: array\<string, mixed\>, valid\: bool, validUntil\: string, mobileSeats\: int\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Controller/LicenseController.php
+
+		-
+			message: '#^Parameter \#1 \$data of class OCP\\AppFramework\\Http\\JSONResponse constructor contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Controller/LicenseController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\MobileApiController\:\:listResponse\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#1 \$c of method OCA\\ExpenseCheck\\Service\\ClaimSerializer\:\:detail\(\) expects OCA\\ExpenseCheck\\Db\\Claim, OCA\\ExpenseCheck\\Db\\Claim\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#1 \$string of function md5 expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#3 \$allocs of method OCA\\ExpenseCheck\\Service\\ClaimLineService\:\:addLine\(\) expects list\<array\<string, mixed\>\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\PageController\:\:render\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''customerId'' does not exist on array\{payload\: array\<string, mixed\>, valid\: bool, validUntil\: string, mobileSeats\: int\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, ''''\|''Accounting periods…''\|''All claims visible…''\|''Approval chains and…''\|''Captured receipts…''\|''Claim detail, lines…''\|''Claim totals by…''\|''Claims waiting for…''\|''Cost\-center tree…''\|''Create a new…''\|''Expense categories…''\|''ExpenseCheck…''\|''Finance settlement…''\|''Mobile companion…''\|''Official Android…''\|''Settlement batch…''\|''Versioned rate…''\|''What needs your…''\|''Your expense claims…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\ReceiptsApiController\:\:download\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/ReceiptsApiController.php
+
+		-
+			message: '#^Access to an undefined property OCA\\ExpenseCheck\\Db\\ClaimAllocation\:\:\$getSharePercent\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Controller/ReportsApiController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{\}\) to function array_values is empty, call has no effect\.$#'
+			identifier: arrayValues.empty
+			count: 1
+			path: lib/Controller/ReportsApiController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Controller/ReportsApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\SettlementApiController\:\:exportBatch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/SettlementApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Controller\\SettlementApiController\:\:exportDownload\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/SettlementApiController.php
+
+		-
+			message: '#^Parameter \#1 \$claimIds of method OCA\\ExpenseCheck\\Service\\SettlementService\:\:settle\(\) expects list\<int\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/SettlementApiController.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\AttachmentMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/AttachmentMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\CategoryMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/CategoryMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\ChainMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/ChainMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\ChainStepMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/ChainStepMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\ClaimLineMapper\:\:findByClaims\(\) has parameter \$claimIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/ClaimLineMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\ClaimLineMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/ClaimLineMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\CostCenterMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/CostCenterMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\DelegateMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/DelegateMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\IdempotencyStore\:\:find\(\) should return array\{key\: string, user_id\: string, claim_id\: int\|null, created_at\: string\}\|null but returns array\<string, mixed\>\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Db/IdempotencyStore.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\ManagerMapMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/ManagerMapMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\PeriodMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/PeriodMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\RateEntryMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/RateEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\SettlementBatchMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/SettlementBatchMapper.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Db\\StepDecisionMapper\:\:findById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Db/StepDecisionMapper.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Exp2Codec.php
+
+		-
+			message: '#^Constant OCA\\ExpenseCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/ApiExceptionMiddleware.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\ExpenseCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 3
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\AttachmentService\:\:inbox\(\) should return list\<OCA\\ExpenseCheck\\Db\\Attachment\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/AttachmentService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ChainRoutingService\:\:approversForPendingStep\(\) should return list\<string\> but returns array\<mixed, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ChainRoutingService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ChainRoutingService\:\:nextStep\(\) has parameter \$snapshot with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ChainRoutingService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ChainRoutingService\:\:stepNos\(\) has parameter \$snapshot with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ChainRoutingService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ChainRoutingService\:\:stepNos\(\) should return list\<int\> but returns array\<int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ChainRoutingService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ClaimLifecycleService\:\:assertStatus\(\) has parameter \$allowed with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ClaimLifecycleService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\Claim\:\:setChainSnapshot\(\) expects string\|null, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLifecycleService.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$arg1 of function min expects non\-empty\-array, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/ClaimLifecycleService.php
+
+		-
+			message: '#^Cannot call method format\(\) on DateTimeImmutable\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ClaimLineService\:\:buildLine\(\) has parameter \$p with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ClaimLineService\:\:updateLine\(\) has parameter \$allocs with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ClaimLineService\:\:updateLine\(\) has parameter \$p with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#1 \$allocs of method OCA\\ExpenseCheck\\Service\\MoneyMathService\:\:resolveAllocations\(\) expects list\<array\{cost_center_id\: int, share_percent\: string\|null, amount_minor\: int\|null, pc_project_id\: int\|null\}\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#1 \$allocs of method OCA\\ExpenseCheck\\Service\\MoneyMathService\:\:resolveAllocations\(\) expects list\<array\{cost_center_id\: int, share_percent\: string\|null, amount_minor\: int\|null, pc_project_id\: int\|null\}\>, list\<array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#1 \$occurredOn of method OCA\\ExpenseCheck\\Service\\PeriodService\:\:assertLineDateAllowed\(\) expects DateTimeInterface, DateTimeImmutable\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\ClaimLine\:\:setOccurredOn\(\) expects DateTime, DateTime\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\ClaimLine\:\:setPolicyFlags\(\) expects string\|null, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\ClaimLine\:\:setPolicyFlags\(\) expects string\|null, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Parameter \#3 \$occurredOn of method OCA\\ExpenseCheck\\Service\\RateCatalogService\:\:resolve\(\) expects DateTimeInterface, DateTimeImmutable\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimLineService.php
+
+		-
+			message: '#^Cannot access offset ''next_seq'' on array\<string, mixed\>\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/Service/ClaimNumberService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ExpChainService\:\:appendLocked\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ExpChainService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ExpChainService\:\:jcsValue\(\) should return string but returns string\|false\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Service/ExpChainService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\ExpChainService\:\:payloadHashFor\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ExpChainService.php
+
+		-
+			message: '#^Parameter \#2 \$data of function hash expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ExportService.php
+
+		-
+			message: '#^Parameter \#2 \$value of method OCA\\ExpenseCheck\\Service\\SettingsService\:\:set\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ExportService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\LicenseService\:\:apply\(\) should return array but returns array\<string, array\<string, mixed\>\|bool\|int\|string\>\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Offset ''customerId'' on array\{payload\: array\<string, mixed\>, valid\: bool, validUntil\: string, mobileSeats\: int\}\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:openFor\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/McBridge.php
+
+		-
+			message: '#^Call to an undefined method object\:\:segmentsFor\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/McBridge.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\MoneyMathService\:\:percentToAmounts\(\) should return list\<int\> but returns non\-empty\-array\<int\<0, max\>, int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/MoneyMathService.php
+
+		-
+			message: '#^Parameter \#1 \$percents of static method OCA\\ExpenseCheck\\Service\\MoneyMathService\:\:percentToAmounts\(\) expects list\<float\|int\|string\>, non\-empty\-list\<string\|null\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/MoneyMathService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\NotificationService\:\:claimSubmitted\(\) has parameter \$approverUids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotificationService.php
+
+		-
+			message: '#^Parameter \#4 \$uids of method OCA\\ExpenseCheck\\Service\\NotificationService\:\:emit\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/NotificationService.php
+
+		-
+			message: '#^Cannot call method substitutesFor\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/OrgResolutionService.php
+
+		-
+			message: '#^Comparison operation "\<" between 0 and 8 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 1
+			path: lib/Service/OrgResolutionService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Service/OrgResolutionService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\Period\:\:setEndOn\(\) expects DateTime, DateTime\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\ExpenseCheck\\Db\\Period\:\:setStartOn\(\) expects DateTime, DateTime\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\ExpenseCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
