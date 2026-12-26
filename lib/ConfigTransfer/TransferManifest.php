@@ -130,9 +130,14 @@ final class TransferManifest extends AbstractTransferManifest
 			'exp_mobile_seats' => ['class' => 'internal'],
 			'exp_idempotency' => ['class' => 'internal'],
 
+			// ══ agent-auth pack — credentials + secrets are instance-bound ══
+			'ec_agent_tokens' => ['class' => 'internal'],
+			'ec_agent_webhooks' => ['class' => 'internal'],
+
 			// ══ logs — never transferred ══
 			'exp_audit_log' => ['class' => 'log'],
 			'exp_notification_log' => ['class' => 'log'],
+			'ec_agent_audit' => ['class' => 'log'],
 		]);
 	}
 }

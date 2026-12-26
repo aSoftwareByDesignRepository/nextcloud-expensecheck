@@ -36,6 +36,9 @@ final class ContractCensusTest extends TestCase
 		// D-01: per-org yearly claim_no sequence allocator — spec amend
 		// recommended; race-free numbering requires it.
 		'exp_claim_counters',
+		// Agent-auth pack (synced _shared/agent-auth): scoped API tokens,
+		// forensic write trail, outbound webhooks — spec §10.1 amended.
+		'ec_agent_tokens', 'ec_agent_audit', 'ec_agent_webhooks',
 	];
 
 	/** Spec §10.4 dictionary + documented app-internal additions. */
@@ -151,6 +154,16 @@ final class ContractCensusTest extends TestCase
 			'recipient', 'channel', 'created_at'],
 		// D-01: per-org yearly claim_no sequence allocator.
 		'exp_claim_counters' => ['year', 'next_seq'],
+		// Agent-auth pack (synced _shared/agent-auth) — spec §10.1 amended.
+		'ec_agent_tokens' => ['id', 'user_id', 'label', 'token_hash', 'scopes',
+			'created_at', 'expires_at', 'last_used_at', 'last_tool',
+			'rate_window_start', 'rate_count', 'read_window_start',
+			'read_count', 'revoked_at'],
+		'ec_agent_audit' => ['id', 'token_id', 'user_id', 'actor_type',
+			'tool', 'route', 'client_request_id', 'result', 'created_at'],
+		'ec_agent_webhooks' => ['id', 'user_id', 'url', 'secret', 'events',
+			'created_at', 'last_delivery_at', 'last_status', 'fail_count',
+			'disabled_at', 'revoked_at'],
 	];
 
 	public function testSchemaInventoryFourWayAgreement(): void
@@ -404,9 +417,23 @@ final class ContractCensusTest extends TestCase
 		$migDir = \dirname(__DIR__, 2) . '/lib/Migration';
 		foreach (glob($migDir . '/*.php') ?: [] as $file) {
 			$src = (string)file_get_contents($file);
+			// Resolve self::NAME constants — synced packs (agent-auth) call
+			// createTable(self::TOKENS_TABLE), not string literals.
+			$constMap = [];
+			if (preg_match_all("/const\s+(\w+)\s*=\s*'([a-z0-9_]+)'/", $src, $cm, PREG_SET_ORDER)) {
+				foreach ($cm as $c) {
+					$constMap[$c[1]] = $c[2];
+				}
+			}
+			$src = preg_replace_callback(
+				"/self::(\w+)/",
+				static fn (array $mm): string => isset($constMap[$mm[1]])
+					? "'" . $constMap[$mm[1]] . "'"
+					: $mm[0],
+				$src);
 			// createTable('t') ... addColumn('c') — attribute columns to the
 			// enclosing createTable block.
-			if (preg_match_all("/createTable\\('([a-z0-9_]+)'\\)(.*?)(?=createTable\\(|$)/s", $src, $m, PREG_SET_ORDER)) {
+			if (preg_match_all("/createTable\\('([a-z0-9_]+)'\\)(.*?)(?=createTable\\(|getTable\\(|$)/s", $src, $m, PREG_SET_ORDER)) {
 				foreach ($m as $block) {
 					$table = $block[1];
 					$out[$table] = $out[$table] ?? [];
