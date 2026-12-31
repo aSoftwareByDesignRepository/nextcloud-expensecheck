@@ -220,7 +220,7 @@
 		"Authentication required.": "Authentification requise.",
 		"Awaiting your approval": "En attente de votre approbation",
 		"awaiting your decision": "en attente de votre décision",
-		"Back to %s": "Retour à Nextcloud",
+		"Back to %s": "Retour à %s",
 		"Batch": "Lot",
 		"Batch detail": "Détail du lot",
 		"Batch not found.": "Batch not found.",

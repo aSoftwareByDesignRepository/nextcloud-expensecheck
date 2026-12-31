@@ -167,7 +167,7 @@ OC.L10N.register(
 	"Authentication required." : "Authentifizierung erforderlich.",
 	"Awaiting your approval" : "Wartet auf Ihre Freigabe",
 	"awaiting your decision" : "warten auf Ihre Entscheidung",
-	"Back to %s" : "Zurück zu Nextcloud",
+	"Back to %s" : "Zurück zu %s",
 	"Batch" : "Lauf",
 	"Batch detail" : "Laufdetails",
 	"Batch not found." : "Auszahlungslauf nicht gefunden.",

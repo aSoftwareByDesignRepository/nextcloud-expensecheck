@@ -167,7 +167,7 @@ OC.L10N.register(
 	"Authentication required." : "Kimlik doğrulama gerekli.",
 	"Awaiting your approval" : "Onayınızı bekliyor",
 	"awaiting your decision" : "kararınızı bekliyor",
-	"Back to %s" : "Nextcloud'a dön",
+	"Back to %s" : "%s'a dön",
 	"Batch" : "Grup",
 	"Batch detail" : "Grup ayrıntıları",
 	"Batch not found." : "Batch not found.",

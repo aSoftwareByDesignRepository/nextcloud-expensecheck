@@ -167,7 +167,7 @@ OC.L10N.register(
 	"Authentication required." : "需要身份验证。",
 	"Awaiting your approval" : "待您审批",
 	"awaiting your decision" : "等待您的决定",
-	"Back to %s" : "返回 Nextcloud",
+	"Back to %s" : "返回 %s",
 	"Batch" : "批次",
 	"Batch detail" : "批次详情",
 	"Batch not found." : "Batch not found.",
