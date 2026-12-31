@@ -167,7 +167,7 @@ OC.L10N.register(
 	"Authentication required." : "Autenticação necessária.",
 	"Awaiting your approval" : "A aguardar a sua aprovação",
 	"awaiting your decision" : "a aguardar a sua decisão",
-	"Back to %s" : "Voltar ao Nextcloud",
+	"Back to %s" : "Voltar ao %s",
 	"Batch" : "Lote",
 	"Batch detail" : "Detalhe do lote",
 	"Batch not found." : "Batch not found.",

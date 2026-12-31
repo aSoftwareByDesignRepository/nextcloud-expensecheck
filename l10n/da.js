@@ -167,7 +167,7 @@ OC.L10N.register(
 	"Authentication required." : "Godkendelse påkrævet.",
 	"Awaiting your approval" : "Afventer din godkendelse",
 	"awaiting your decision" : "afventer din beslutning",
-	"Back to %s" : "Tilbage til Nextcloud",
+	"Back to %s" : "Tilbage til %s",
 	"Batch" : "Kørsel",
 	"Batch detail" : "Kørselsdetaljer",
 	"Batch not found." : "Batch not found.",
