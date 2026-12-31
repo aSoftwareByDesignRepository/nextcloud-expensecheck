@@ -220,7 +220,7 @@
 		"Authentication required.": "Autentisering krävs.",
 		"Awaiting your approval": "Väntar på ditt godkännande",
 		"awaiting your decision": "inväntar ditt beslut",
-		"Back to Nextcloud": "Tillbaka till Nextcloud",
+		"Back to %s": "Tillbaka till Nextcloud",
 		"Batch": "Batch",
 		"Batch detail": "Batchöversikt",
 		"Batch not found.": "Batch not found.",

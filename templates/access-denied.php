@@ -18,6 +18,8 @@ use OCA\ExpenseCheck\Service\IconCatalog;
 $message = (string)($_['message'] ?? $l->t('You are not allowed to use ExpenseCheck right now.'));
 $hint = (string)($_['hint'] ?? $l->t('If you believe this is a mistake, contact your ExpenseCheck administrator.'));
 $homeUrl = (string)($_['homeUrl'] ?? '/');
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
 ?>
 <div id="app-content" class="exp-app exp-app--access-denied">
 	<a class="exp-skip-link" href="#exp-denied-main"><?php p($l->t('Skip to main content')); ?></a>
@@ -32,7 +34,7 @@ $homeUrl = (string)($_['homeUrl'] ?? '/');
 				<p class="exp-callout__hint"><?php p($hint); ?></p>
 			<?php endif; ?>
 			<p>
-				<a class="exp-btn exp-btn--primary" href="<?php p($homeUrl); ?>"><?php p($l->t('Back to Nextcloud')); ?></a>
+				<a class="exp-btn exp-btn--primary" href="<?php p($homeUrl); ?>"><?php p($homeLabel); ?></a>
 			</p>
 		</section>
 	</div>

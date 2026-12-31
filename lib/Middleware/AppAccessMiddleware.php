@@ -6,6 +6,7 @@ namespace OCA\ExpenseCheck\Middleware;
 
 use OCA\ExpenseCheck\Exception\AppAccessDeniedException;
 use OCA\ExpenseCheck\Service\AccessControlService;
+use OCA\ExpenseCheck\Service\InstanceBrandService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -29,7 +30,13 @@ class AppAccessMiddleware extends Middleware
 		private readonly LoggerInterface $logger,
 		private readonly IL10NFactory $l10nFactory,
 		private readonly IURLGenerator $urlGenerator,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	public function beforeController($controller, $methodName): void
@@ -80,6 +87,8 @@ class AppAccessMiddleware extends Middleware
 			'message' => $message,
 			'hint' => $hint,
 			'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+			'homeLabel' => $this->l10nFactory->get('expensecheck')->t('Back to %s', [$this->brandName()]),
+			'instanceName' => $this->brandName(),
 		]);
 		$response->setStatus(Http::STATUS_FORBIDDEN);
 		$response->renderAs(TemplateResponse::RENDER_AS_USER);

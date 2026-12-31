@@ -220,7 +220,7 @@
 		"Authentication required.": "Authenticatie vereist.",
 		"Awaiting your approval": "Wacht op uw goedkeuring",
 		"awaiting your decision": "wacht op jouw beslissing",
-		"Back to Nextcloud": "Terug naar Nextcloud",
+		"Back to %s": "Terug naar Nextcloud",
 		"Batch": "Ronde",
 		"Batch detail": "Rondedetails",
 		"Batch not found.": "Batch not found.",
