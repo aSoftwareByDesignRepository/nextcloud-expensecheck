@@ -7,6 +7,7 @@ namespace OCA\ExpenseCheck\AppInfo;
 use OCP\Lock\ILockingProvider;
 use OCP\Files\IRootFolder;
 use OCP\App\IAppManager;
+use OCA\ExpenseCheck\Service\InstanceBrandService;
 use OCA\ExpenseCheck\Service\UpgradeBackupService;
 use OCA\ExpenseCheck\Repair\BackupBeforeUpdate;
 use OCA\ExpenseCheck\Repair\EnsureAgentTables;
@@ -42,6 +43,20 @@ class Application extends App implements IBootstrap
 		// middleware handles its own exceptions before it.
 		$context->registerMiddleware(ApiExceptionMiddleware::class);
 		$context->registerMiddleware(SessionCsrfMiddleware::class);
+		$context->registerService(InstanceBrandService::class, function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->get(\OCP\IConfig::class));
+		});
+		$context->registerService(AppAccessMiddleware::class, function ($c): AppAccessMiddleware {
+			return new AppAccessMiddleware(
+				$c->get(\OCP\IUserSession::class),
+				$c->get(\OCA\ExpenseCheck\Service\AccessControlService::class),
+				$c->get(\OCP\IRequest::class),
+				$c->get(\Psr\Log\LoggerInterface::class),
+				$c->get(\OCP\L10N\IFactory::class),
+				$c->get(\OCP\IURLGenerator::class),
+				$c->get(InstanceBrandService::class),
+			);
+		});
 		$context->registerMiddleware(AppAccessMiddleware::class);
 		$context->registerMiddleware(ClientLicenseMiddleware::class);
 
